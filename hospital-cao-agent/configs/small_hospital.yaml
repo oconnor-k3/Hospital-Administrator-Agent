@@ -1,11 +1,12 @@
-# Default community hospital.
-n_doctors: 4
-n_nurses: 6
-n_beds: 8
-arrival_rate: 1.0
-horizon: 168
+# Community ED (~3 patients/hour), no outbreak layer.
+n_doctors: 3
+n_nurses: 4
+n_beds: 12
+arrival_rate: 3.0
+sir_enabled: false
 queue_view: 10
-queue_order: arrival
+horizon_hours: 72
+
 
 # ---------------------------------------------------------------------------
 # Generative AI disclosure: Claude (Anthropic) was used to help draft the code in this project, as well as debugging syntax issues if the code broke.# 
