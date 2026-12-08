@@ -1,6 +1,12 @@
 """Hand-written heuristics the RL agent has to beat. They use patient attributes, not slot
 position, so results do not depend on HospitalConfig.queue_order. Each returns an action
 index; K (= env.K) means "end turn"."""
+
+
+# ---------------------------------------------------------------------------
+# Generative AI disclosure: Claude (Anthropic) was used to help draft the code in this project, as well as debugging syntax issues if the code broke.# 
+# ---------------------------------------------------------------------------
+
 import numpy as np
 
 
