@@ -1,11 +1,12 @@
-# Tiny hospital for tabular Q-learning sanity checks (small, enumerable state space).
+# Tiny ED for tabular Q-learning (small, enumerable state space).
 n_doctors: 2
-n_nurses: 3
+n_nurses: 2
 n_beds: 3
-arrival_rate: 0.6
-horizon: 48
+arrival_rate: 1.8
+sir_enabled: false
 queue_view: 3
-queue_order: acuity        # slot 0 = sickest, so actions mean "treat the k-th most urgent
+queue_order: acuity        # slot 0 = sickest waiting patient
+horizon_hours: 24
 
 # ---------------------------------------------------------------------------
 # Generative AI disclosure: Claude (Anthropic) was used to help draft the code in this project, as well as debugging syntax issues if the code broke.# 
