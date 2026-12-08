@@ -1,10 +1,12 @@
-from .policies import RandomPolicy, FIFOPolicy, AcuityFirstPolicy, EarliestDeadlinePolicy
+from .policies import (RandomPolicy, FIFOPolicy, AcuityFirstPolicy,
+                       AcuityStrictPolicy, ShortestFirstPolicy)
 
 ALL_BASELINES = {
     "random": RandomPolicy,
     "fifo": FIFOPolicy,
     "acuity_first": AcuityFirstPolicy,
-    "earliest_deadline": EarliestDeadlinePolicy,
+    "acuity_strict": AcuityStrictPolicy,
+    "shortest_first": ShortestFirstPolicy,
 }
 
 # ---------------------------------------------------------------------------
