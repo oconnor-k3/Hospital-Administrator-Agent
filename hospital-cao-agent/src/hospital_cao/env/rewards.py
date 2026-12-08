@@ -1,32 +1,31 @@
-"""Pluggable reward functions. Each takes (env, events) where events holds the
-patients that were started / discharged / died / deteriorated during the tick
-that just elapsed. Swap objectives by changing HospitalConfig.objective."""
+"""Pluggable reward functions. Each takes (env, events); events holds the patients who
+were started / discharged (successfully treated) / failed / died / escalated during the
+tick that just elapsed. Swap objectives with HospitalConfig.objective."""
 
-# ---------------------------------------------------------------------------
-# Generative AI disclosure: Claude (Anthropic) was used to help draft the code in this project, as well as debugging syntax issues if the code broke.# 
-# ---------------------------------------------------------------------------
-
-ACUITY_WEIGHT = (1.0, 3.0, 10.0)
+# Value of a successful treatment, and waiting-cost weight, by ESI level 1..5.
+LEVEL_WEIGHT = (10.0, 6.0, 3.0, 1.5, 1.0)
 
 
 def risk_weighted(env, ev):
-    """Prioritise the sickest: value discharges by acuity, heavily penalise
-    deaths, and charge a waiting cost that scales with acuity."""
-    r = sum(ACUITY_WEIGHT[p.acuity] for p in ev["discharged"])
+    """Prioritise the sickest: value successes by acuity, heavily penalise deaths,
+    penalise failed treatments, and charge a waiting cost that scales with acuity."""
+    r = sum(LEVEL_WEIGHT[p.level] for p in ev["discharged"])
     r -= 50.0 * len(ev["deaths"])
-    r -= 0.1 * sum(ACUITY_WEIGHT[p.acuity] for p in env.queue)
+    r -= 2.0 * len(ev["failed"])
+    r -= 0.1 * env.cfg.tick_hours * sum(LEVEL_WEIGHT[p.level] for p in env.queue)
     return r
 
 
 def throughput(env, ev):
-    """Maximise patients treated, ignoring who they are."""
+    """Maximise successfully treated patients, ignoring who they are."""
     return float(len(ev["discharged"]))
 
 
 def fairness(env, ev):
-    """Penalise long waits superlinearly so no one is left waiting forever."""
+    """Penalise long waits superlinearly so nobody is left waiting indefinitely."""
+    h = env.cfg.tick_hours
     r = 0.5 * len(ev["discharged"])
-    r -= 0.002 * sum(p.wait ** 2 for p in env.queue)
+    r -= 0.002 * h * sum((p.wait * h) ** 2 for p in env.queue)
     r -= 5.0 * len(ev["deaths"])
     return r
 
