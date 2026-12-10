@@ -64,3 +64,7 @@ for s in range(30):
     shares.append(env.summary()["ili_share"]); peaks.append(env.sir["I"] / i0)
 print(f"ILI share of arrivals: mean {np.mean(shares):.1%}  (range {min(shares):.1%}-{max(shares):.1%}); published ~8% of ED visits")
 print(f"R0 drawn per episode: mean {np.mean(r0s):.2f} (range {min(r0s):.2f}-{max(r0s):.2f}); infectious count ratio end/start: median {np.median(peaks):.2f}")
+
+# ---------------------------------------------------------------------------
+# Generative AI disclosure: Claude (Anthropic) was used to help draft the code in this project, as well as debugging syntax issues if the code broke.# 
+# ---------------------------------------------------------------------------
