@@ -1,7 +1,5 @@
-
-
 # ---------------------------------------------------------------------------
-# Generative AI disclosure: Claude (Anthropic) was used to help draft the code in this project, as well as debugging syntax issues if the code broke.# 
+# Generative AI disclosure: Claude (Anthropic) was used to help draft the code in this project, as well as debugging syntax issues if the code broke.
 # ---------------------------------------------------------------------------
 
 import math
@@ -230,3 +228,27 @@ def test_sir_disabled_means_no_outbreak_patients():
     env = HospitalEnv(HospitalConfig(horizon_hours=12))
     play(env, ALL_BASELINES["fifo"]())
     assert env.stats["arrived_ili"] == 0 and env.sir is None
+
+
+def test_observation_includes_global_queue_and_in_treatment_summaries():
+    cfg = HospitalConfig(arrival_rate=0.0, diurnal_amplitude=0.0, queue_view=1,
+                         horizon_hours=6)
+    env = HospitalEnv(cfg)
+    env.reset(seed=10)
+    # Put two different-acuity patients in the queue; only one is visible.
+    env._add_patient(0, False)
+    env._add_patient(4, False)
+    before = env._obs()
+    assert env.obs_dim == 8 + 3 * cfg.queue_view + 4 * 5
+    # Queue summary count features are the first five global features after visible slots.
+    summary = 8 + 3 * cfg.queue_view
+    assert before[summary] > 0 and before[summary + 4] > 0
+    # Start the visible critical patient; treatment occupancy/workload must be observable.
+    env.step(0)
+    after = env._obs()
+    treatment_counts = summary + 2 * 5
+    treatment_work = summary + 3 * 5
+    assert after[treatment_counts] > 0
+    assert after[treatment_work] > 0
+    assert after.shape == (env.obs_dim,)
+    assert after.min() >= 0.0 and after.max() <= 1.0 + 1e-6
