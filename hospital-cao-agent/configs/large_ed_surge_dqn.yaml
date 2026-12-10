@@ -13,7 +13,3 @@ queue_order: acuity
 sir_r0: 1.7
 sir_r0_sd: 0.15
 sir_initial_infectious: 1500
-
----------------------------------------------------------------------------
-Generative AI disclosure: Claude (Anthropic) was used to help draft the code in this file, as well as debugging syntax issues if the code broke.#
----------------------------------------------------------------------------
