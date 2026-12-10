@@ -9,3 +9,7 @@ sir_population: 150000
 queue_view: 15
 horizon_hours: 72
 queue_order: acuity
+
+---------------------------------------------------------------------------
+Generative AI disclosure: Claude (Anthropic) was used to help draft the code in this file, as well as debugging syntax issues if the code broke.#
+---------------------------------------------------------------------------
