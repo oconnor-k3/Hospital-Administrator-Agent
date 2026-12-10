@@ -1,0 +1,9 @@
+# Community ED (~3 patients/hour), no outbreak layer.
+n_doctors: 3
+n_nurses: 4
+n_beds: 12
+arrival_rate: 3.0
+sir_enabled: false
+queue_view: 10
+horizon_hours: 72
+queue_order: acuity

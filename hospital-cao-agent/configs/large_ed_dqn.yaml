@@ -1,0 +1,11 @@
+# Large ED (~140 patients/day) with a seasonal-influenza outbreak layer (SIR).
+# Staffing is deliberately lean (~80% average doctor utilisation) so surges stress it.
+n_doctors: 5
+n_nurses: 8
+n_beds: 30
+arrival_rate: 5.5
+sir_enabled: true
+sir_population: 150000
+queue_view: 15
+horizon_hours: 72
+queue_order: acuity

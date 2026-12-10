@@ -1,0 +1,5 @@
+# Outbreak stress test on top of large_ed: faster-growing epidemic, higher starting prevalence.
+sir_enabled: true
+sir_r0: 1.7
+sir_r0_sd: 0.15
+sir_initial_infectious: 1500

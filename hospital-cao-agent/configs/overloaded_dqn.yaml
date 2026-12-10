@@ -1,0 +1,8 @@
+n_doctors: 3
+n_nurses: 4
+n_beds: 12
+arrival_rate: 4.5
+sir_enabled: false
+queue_view: 10
+queue_order: acuity
+horizon_hours: 72
