@@ -1,7 +1,5 @@
-
-
 # ---------------------------------------------------------------------------
-# Generative AI disclosure: Claude (Anthropic) was used to help draft the code in this project, as well as debugging syntax issues if the code broke.# 
+# Generative AI disclosure: Claude (Anthropic) was used to help draft the code in this project, as well as debugging syntax issues if the code broke.
 # ---------------------------------------------------------------------------
 
 """Emergency-department resource-allocation MDP (v0.2). Gymnasium-style API, no dependency on it.
@@ -42,7 +40,7 @@ class HospitalEnv:
         self.cfg = c = config or HospitalConfig()
         self.K = c.queue_view
         self.n_actions = self.K + 1
-        self.obs_dim = 8 + 3 * self.K
+        self.obs_dim = 8 + 3 * self.K + 4 * N_LEVELS
         self.reward_fn = get_reward_fn(c.objective)
         self.rng = np.random.default_rng(seed)
         self.record_history = record_history
@@ -131,6 +129,29 @@ class HospitalEnv:
             o[base] = 1.0                                       # slot occupied
             o[base + 1] = (N_LEVELS - 1 - p.level) / (N_LEVELS - 1)   # sickness: 1 = ESI-1
             o[base + 2] = min(p.wait * c.tick_hours, 12.0) / 12.0     # hours waited, capped
+
+        # Global queue summaries prevent the agent from seeing only the first K
+        # patients while the reward/dynamics depend on everyone in the queue.
+        queue_counts = [0] * N_LEVELS
+        queue_max_wait = [0] * N_LEVELS
+        for p in self.queue:
+            queue_counts[p.level] += 1
+            queue_max_wait[p.level] = max(queue_max_wait[p.level], p.wait)
+        base = 8 + 3 * self.K
+        for level in range(N_LEVELS):
+            o[base + level] = min(queue_counts[level], 20) / 20.0
+            o[base + N_LEVELS + level] = min(queue_max_wait[level] * c.tick_hours, 12.0) / 12.0
+
+        # Treatment occupancy and remaining workload are also part of the state:
+        # resources alone do not reveal when currently treated patients will finish.
+        treatment_counts = [0] * N_LEVELS
+        treatment_work = [0] * N_LEVELS
+        for p in self.in_treatment:
+            treatment_counts[p.level] += 1
+            treatment_work[p.level] += p.remaining
+        for level in range(N_LEVELS):
+            o[base + 2 * N_LEVELS + level] = min(treatment_counts[level], 10) / 10.0
+            o[base + 3 * N_LEVELS + level] = min(treatment_work[level], 100) / 100.0
         return o
 
     def _info(self, invalid=False):
