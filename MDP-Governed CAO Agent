@@ -229,4 +229,3 @@ class HospitalEnv:
             "bed_util": s["bed_busy"] / ticks,
             "mean_queue": s["queue_sum"] / ticks,
         }
-Enter code for MDP agent here
