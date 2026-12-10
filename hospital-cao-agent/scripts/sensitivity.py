@@ -51,3 +51,7 @@ print("\nmean rank across scenarios (1 = best):")
 for n in ALL_BASELINES:
     print(f"  {n:<16}{np.mean(ranks[n]):.2f}   (best rank {min(ranks[n])}, worst {max(ranks[n])})")
 save_rows_csv(rows, ROOT / "results" / "logs" / "sensitivity_baselines.csv")
+
+# ---------------------------------------------------------------------------
+# Generative AI disclosure: Claude (Anthropic) was used to help draft the code in this project, as well as debugging syntax issues if the code broke.# 
+# ---------------------------------------------------------------------------
