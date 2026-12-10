@@ -44,3 +44,7 @@ for objective in REWARDS:
 
 save_rows_csv(rows, ROOT / "results" / "logs" / f"baselines_{args.tag}.csv")
 print(f"\nSaved CSV to results/logs/baselines_{args.tag}.csv and plots to results/figures/")
+
+# ---------------------------------------------------------------------------
+# Generative AI disclosure: Claude (Anthropic) was used to help draft the code in this project, as well as debugging syntax issues if the code broke.# 
+# ---------------------------------------------------------------------------
