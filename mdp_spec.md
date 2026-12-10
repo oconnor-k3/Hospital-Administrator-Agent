@@ -1,65 +1,84 @@
-# MDP Specification (prototype v0.1)
+# MDP Specification (v0.2, emergency-department testbed)
 
-Everything below is implemented in `src/hospital_cao/env/`.
-# ---------------------------------------------------------------------------
-# Generative AI disclosure: Claude (Anthropic) was used to help draft the code in this file, as well as debugging syntax issues if the code broke.# 
-# ---------------------------------------------------------------------------
+Implemented in `src/hospital_cao/env/`. This is an ED resource-allocation **testbed**, not a clinical tool. Parameter provenance is in `docs/parameter_sources.md`.
+
+---------------------------------------------------------------------------
+Generative AI disclosure: Claude (Anthropic) was used to help draft the code in this file, as well as debugging syntax issues if the code broke.#
+---------------------------------------------------------------------------
+
+## What changed from v0.1 (instructor and TA feedback)
+- Deterministic timers replaced by **per-tick probabilities**: waiting patients escalate with a hazard, and treatment succeeds only with some probability.
+- Three invented acuity levels replaced by **five ESI levels** with a published mix and published length-of-stay anchors.
+- **SIR outbreak layer** drives surges in influenza-like arrivals, with literature-based R0 and infectious period.
+- New **large ED** configuration (about 140 patients/day) and a **surge** stress test.
+- Staff modelled as **concurrent slots** (a physician covers several patients), which fixes an unrealistic one-patient-per-doctor assumption.
 
 ## Time and episode
-- 1 tick = 1 simulated hour. Episode = 168 ticks (one week). Terminates at the horizon.
-- Several decisions can happen within one tick; time advances only on the "end turn" action.
+1 tick = 15 minutes. Episode = 72 hours (288 ticks). Several decisions can happen within one tick; time advances only on the "end turn" action.
 
-## State (observation, `obs_dim = 5 + 3K`, all in [0, 1])
+## State (observation, `obs_dim = 8 + 3K`, all in [0, 1])
 | Feature | Meaning |
 |---|---|
-| `obs[0..2]` | free doctors, nurses, beds (fraction of total) |
-| `obs[3]` | time fraction of episode |
-| `obs[4]` | total queue length / 50 (capped) |
-| per slot k < K: occupied, acuity/2, min(wait,24)/24 | the K visible waiting patients, ordered by `queue_order` (`arrival` = oldest first, `acuity` = sickest first) |
+| `obs[0..2]` | free physician slots, nurse slots, beds (fraction of capacity) |
+| `obs[3]` | fraction of episode elapsed |
+| `obs[4..5]` | time of day, encoded as (sin+1)/2 and (cos+1)/2 |
+| `obs[6]` | total queue length / 50 (capped) |
+| `obs[7]` | outbreak signal: infectious percent of catchment, capped at 1 (0 if SIR off) |
+| per slot k < K: occupied, sickness, hours waited / 12 | the K visible waiting patients, ordered by `queue_order` |
 
-Hidden from the agent: exact remaining treatment time of patients in care, anything beyond the first K queued patients.
+Hidden from the agent: remaining treatment time of patients in care, patients beyond the first K, and the true outbreak parameters (R0, state of S/I/R).
 
 ## Actions (`Discrete(K+1)`)
-- `k in [0, K)`: start treating the patient in visible slot k (needs resources, see below).
+- `k in [0, K)`: start the patient in visible slot k.
 - `K`: end turn, advance one tick.
-- Invalid choice (empty slot or not enough resources): ignored, reward -0.01, time does not advance.
-- `action_mask()` marks the valid actions. Use it in the agent (mask logits / Q-values).
-- After 20 decisions in one tick the env forces time forward (prevents idle loops).
+- Invalid start (empty slot, insufficient slots/beds): ignored, reward -0.01, no time passes. `info["action_mask"]` marks valid actions.
+- After 30 decisions in a tick, time is forced forward.
 
-## Patients and resources
-| Acuity | Needs (doctors, nurses, beds) | Mean treatment (ticks) | Waits before worsening |
-|---|---|---|---|
-| 0 low | 1, 0, 0 | 1 | 8 -> becomes medium |
-| 1 medium | 1, 1, 1 | 3 | 5 -> becomes critical |
-| 2 critical | 1, 2, 1 | 6 | 3 -> dies |
-
-Resources are held for the whole treatment and released on discharge. Treatment time is `1 + Poisson(mean - 1)`, sampled when treatment starts (so a patient who deteriorated while waiting gets the longer treatment).
-
-## Transitions
-Order within an advance: utilisation recorded -> treatments progress and discharge -> waiting patients age, deteriorate, or die -> `t += 1` -> new arrivals -> reward computed.
-Arrivals: Poisson with rate `arrival_rate * (1 + 0.4 * sin(2*pi*(t mod 24)/24))`; acuity drawn from (0.50, 0.35, 0.15).
-
-## Reward (swap via `HospitalConfig.objective`)
-- `risk_weighted`: +1/+3/+10 per discharge by acuity, -50 per death, -0.1 x acuity weight per waiting patient per tick.
-- `throughput`: +1 per discharge.
-- `fairness`: +0.5 per discharge, -0.002 x wait^2 per waiting patient, -5 per death.
-
-## Helpers for agents
-- `env.action_mask()`: boolean mask over the K+1 actions.
-- `env.tabular_state(max_count=3)`: hashable `(free_doctors, free_nurses, free_beds, n_low, n_medium, n_critical)` with counts capped. Use with `configs/tiny.yaml` for tabular Q-learning (set `queue_order: acuity` so slot 0 = most urgent).
-- `HospitalEnv(cfg, record_history=True)`: logs one record per tick in `env.history` (queue by acuity, busy resources, discharges, deaths, deteriorations, reward).
-- `env.render_text()`: one-snapshot text view for debugging.
-
-## Baselines (`src/hospital_cao/baselines/`)
-Rules use patient attributes, not slot position, so they behave the same under either `queue_order`.
-- `random`: uniform over valid starts and end-turn.
-- `fifo`: oldest arrival first.
-- `acuity_first`: sickest first, ties by wait.
-- `earliest_deadline`: fewest ticks left before the patient deteriorates or dies.
-
-## Baseline results (30 seeded episodes, risk_weighted return, higher is better)
-| Config | random | fifo | acuity_first | earliest_deadline |
+## Patients and resources (ESI 1 to 5)
+| ESI | Needs (doctor slots, nurse slots, beds) | Mean treatment | Mean wait before escalating | P(treatment succeeds) |
 |---|---|---|---|---|
-| default (1.0 arrivals/hr) | -122 | 313 | 294 | **343** |
-| overloaded (1.5/hr) | -1352 | **-88** | -1281 | -495 |
-| tiny (tabular testbed) | -155 | -45 | -52 | **-43** |
+| 1 | 3, 4, 1 | 180 min | 1 h (to death) | 90% |
+| 2 | 2, 4, 1 | 150 min | 4 h | 95% |
+| 3 | 1, 2, 1 | 120 min | 12 h | 97% |
+| 4 | 1, 2, 0 | 90 min | 24 h | 99% |
+| 5 | 1, 1, 0 | 60 min | 48 h | 99.5% |
+
+Staff supply = doctors x 3 slots, nurses x 4 slots. `critical_reserve=(d, n)` can hold slots back for ESI 1-2 (default off).
+
+## Transitions (per tick)
+1. Waiting patients: wait += 1; each escalates one ESI level with probability `1 - exp(-tick_hours / mean_hours)`. An ESI-1 patient "escalating" dies.
+2. Patients in care: treatment time is lognormal (sigma 0.5). On completion, success with probability above; otherwise ESI-1 dies and all others re-queue **one level sicker** with wait reset.
+3. `t += 1`. Arrivals: Poisson, rate x daily cycle (+/-35%, peak mid-afternoon), ESI drawn from the baseline mix.
+4. If `sir_enabled`: one chain-binomial SIR step; each new infection presents to the ED with probability 0.05, with its own ESI mix. R0 and starting prevalence are redrawn every episode.
+5. Reward computed from the tick's events.
+
+## Rewards (`HospitalConfig.objective`)
+- `risk_weighted`: +10/6/3/1.5/1 per successful treatment by ESI level, -50 per death, -2 per failed treatment, -0.1 x level weight per waiting patient per hour.
+- `throughput`: +1 per successful treatment.
+- `fairness`: +0.5 per success, quadratic wait penalty, -5 per death.
+
+## Configurations
+| File | What it is |
+|---|---|
+| `small_hospital.yaml` | community ED, about 3 patients/hr, no outbreak |
+| `large_ed.yaml` | large ED, about 5.5/hr plus SIR outbreak, lean staffing |
+| `surge.yaml` | merge on top of `large_ed`: faster outbreak, higher starting prevalence |
+| `overloaded.yaml` | merge to raise baseline arrivals to 4.5/hr |
+| `tiny.yaml` | enumerable testbed for tabular Q-learning (`env.tabular_state()`) |
+
+## Baselines
+`random`, `fifo`, `acuity_first` (sickest first, greedy about resources), `acuity_strict` (standard ESI priority, holds resources for the top patient), `shortest_first` (throughput-greedy, not clinically acceptable, used as a contrast).
+
+## Baseline results (risk_weighted return, 20 seeded episodes, higher is better)
+| Config | random | fifo | acuity_first | acuity_strict | shortest_first |
+|---|---|---|---|---|---|
+| small_hospital | 189 | 260 | **360** | 335 | 224 |
+| large_ed | 210 | 477 | 611 | **698** | 413 |
+| large_ed + surge | -1957 | -1480 | -1399 | -2123 | **-966** |
+| tiny | -22 | -15 | 15 | **40** | -14 |
+
+
+## Sensitivity (`scripts/sensitivity.py`, large_ed)
+The best baseline changes with the assumptions (acuity_strict, acuity_first, or shortest_first depending on the scenario). Random is almost always worst, and the acuity-based rules are usually top two. **Conclusion: "which fixed heuristic is best" is not robust to our assumed parameters.** A robust claim has to come from an agent trained across randomised parameters (domain randomisation) and evaluated on held-out parameter draws.
+
+
