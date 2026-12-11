@@ -10,10 +10,13 @@ Generative AI disclosure: Claude (Anthropic) was used to help draft the code in 
 
 The specific aim of our project was to model hospital emergency department as a Markov decision process and develop an agent that applies reinforcement learning principles to outperform logical baseline heuristic policies across many simulated hospital environments.   
 
-**Contents:** [1. Problem overview](#1-problem-overview) ·
-[2. Setting up the environment](#2-setting-up-the-environment) ·
-[3. Running the code and reproducing results](#3-running-the-code-and-reproducing-results) ·
-[4. Code organization](#4-code-organization) · [Results](#results) · [Limitations](#limitations)
+**Contents:** [1. Problem overview](#1-problem-overview) 
+·
+[2. Setting up the environment](#2-setting-up-the-environment) 
+·
+[3. Running the code and reproducing results](#3-running-the-code-and-reproducing-results) 
+·
+[4. Code organization](#4-code-organization)
 
 ---
 
