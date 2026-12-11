@@ -10,12 +10,46 @@ import random
 from pathlib import Path
 from typing import Iterable
 
+STATE_VERSIONS = ("v1", "v2")
+
+# v2 buckets. Waiting counts: 0, 1, 2, 3-5, 6-10, 11+.
+_COUNT_EDGES = (1, 2, 3, 6, 11)
+# Longest wait of a waiting ESI-1/2 patient, in minutes: <15, 15-30, 30-60, 60+ (0 = none waiting).
+_WAIT_EDGES = (15, 30, 60)
+
+
+def _bucket(value, edges):
+    """Index of the bucket that value falls in, given ascending lower edges."""
+    return sum(value >= e for e in edges)
+
+
+def compact_state_v2(env) -> tuple[int, ...]:
+    """Q-learning v2 state, built from the environment without changing it.
+
+    (doctor slots, nurse slots, beds) free, each bucketed 0/1/2/3+;
+    waiting counts for ESI 1, ESI 2, ESI 3 and ESI 4-5, each bucketed 0/1/2/3-5/6-10/11+;
+    longest wait among waiting ESI 1-2 patients: 0 none, 1 <15 min, 2 15-30, 3 30-60, 4 60+.
+    """
+    counts = [0, 0, 0, 0]
+    longest = -1
+    for p in env.queue:
+        counts[min(p.level, 3)] += 1
+        if p.level <= 1:
+            longest = max(longest, p.wait)
+    resources = tuple(min(int(f), 3) for f in env.free)
+    queue = tuple(_bucket(n, _COUNT_EDGES) for n in counts)
+    wait = 0 if longest < 0 else 1 + _bucket(longest * env.cfg.tick_minutes, _WAIT_EDGES)
+    return (*resources, *queue, wait)
+
 
 class QLearningAgent:
     """Q-learning with epsilon-greedy exploration and environment action masking.
 
-    State: env.tabular_state(max_count=...).
+    State: "v1" (default) = env.tabular_state(max_count=...): exact free resources plus
+    waiting counts per ESI level capped at max_count. "v2" = compact_state_v2(env).
     Actions: patient slots 0..K-1; action K advances the 15-minute tick.
+    per_tick_discount=True records that training discounted only when the clock
+    advanced (the trainer passes the per-transition discount to update()).
     """
 
     def __init__(
@@ -29,6 +63,8 @@ class QLearningAgent:
         epsilon_decay: float = 0.995,
         max_count: int = 2,
         seed: int | None = None,
+        state_version: str = "v1",
+        per_tick_discount: bool = False,
     ):
         if n_actions < 2:
             raise ValueError("n_actions must include patient slots and end-turn")
@@ -42,6 +78,8 @@ class QLearningAgent:
             raise ValueError("epsilon_decay must be in (0, 1]")
         if max_count < 1:
             raise ValueError("max_count must be positive")
+        if state_version not in STATE_VERSIONS:
+            raise ValueError(f"state_version must be one of {STATE_VERSIONS}")
 
         self.n_actions = int(n_actions)
         self.alpha = float(alpha)
@@ -50,11 +88,15 @@ class QLearningAgent:
         self.epsilon_min = float(epsilon_min)
         self.epsilon_decay = float(epsilon_decay)
         self.max_count = int(max_count)
+        self.state_version = state_version
+        self.per_tick_discount = bool(per_tick_discount)
         self.rng = random.Random(seed)
         self.q_table: dict[tuple[int, ...], list[float]] = {}
 
     def state(self, env) -> tuple[int, ...]:
-        """Compact resource and ESI queue-count state."""
+        """Compact state: v1 resource + capped ESI counts, or the v2 bucketed state."""
+        if self.state_version == "v2":
+            return compact_state_v2(env)
         return tuple(int(v) for v in env.tabular_state(max_count=self.max_count))
 
     def _values(self, state: tuple[int, ...]) -> list[float]:
@@ -95,8 +137,12 @@ class QLearningAgent:
             return min(patient_ties)
         return self.rng.choice(tied)
 
-    def update(self, state, action, reward, next_state, next_mask, terminated) -> float:
-        """One-step Bellman update; invalid next actions are excluded from max Q."""
+    def update(self, state, action, reward, next_state, next_mask, terminated,
+               discount: float | None = None) -> float:
+        """One-step Bellman update; invalid next actions are excluded from max Q.
+
+        discount overrides gamma for this transition (e.g. 1.0 for a decision that did
+        not advance the clock); None keeps the original behaviour (gamma every step)."""
         if not 0 <= int(action) < self.n_actions:
             raise ValueError("action is outside the action space")
 
@@ -110,7 +156,8 @@ class QLearningAgent:
                 default=0.0,
             )
 
-        target = float(reward) + self.gamma * best_next
+        g = self.gamma if discount is None else float(discount)
+        target = float(reward) + g * best_next
         new_q = old_q + self.alpha * (target - old_q)
         self.q_table[tuple(state)][int(action)] = new_q
         return new_q
@@ -129,6 +176,8 @@ class QLearningAgent:
             "epsilon_min": self.epsilon_min,
             "epsilon_decay": self.epsilon_decay,
             "max_count": self.max_count,
+            "state_version": self.state_version,
+            "per_tick_discount": self.per_tick_discount,
             "q_table": [
                 {"state": list(s), "values": values}
                 for s, values in self.q_table.items()
@@ -143,7 +192,8 @@ class QLearningAgent:
             data["n_actions"], alpha=data["alpha"], gamma=data["gamma"],
             epsilon=data["epsilon"], epsilon_min=data["epsilon_min"],
             epsilon_decay=data["epsilon_decay"], max_count=data["max_count"],
-            seed=seed,
+            seed=seed, state_version=data.get("state_version", "v1"),
+            per_tick_discount=data.get("per_tick_discount", False),
         )
         agent.q_table = {
             tuple(int(x) for x in row["state"]): [float(x) for x in row["values"]]
