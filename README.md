@@ -8,13 +8,7 @@ Generative AI disclosure: Claude (Anthropic) was used to help draft the code in 
 
 **CS5100 Final Project: Vivek Bari, Kevin O'Connor**
 
-A simulated emergency department (ED) modelled as a Markov decision process (MDP), with five
-heuristic triage baselines and two reinforcement-learning agents (tabular Q-learning and a
-Double DQN), all built from scratch. The agent acts as the hospital's "chief administrative
-officer". At each decision it either starts treating one of the waiting patients or lets the
-15-minute clock move forward.
-
-Results come from a simulation and are not clinical recommendations.
+The specific aim of our project was to model hospital emergency department as a Markov decision process and develop an agent that applies reinforcement learning principles to outperform logical baseline heuristic policies across many simulated hospital environments.   
 
 **Contents:** [1. Problem overview](#1-problem-overview) ·
 [2. Setting up the environment](#2-setting-up-the-environment) ·
