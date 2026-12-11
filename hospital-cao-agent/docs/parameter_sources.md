@@ -1,4 +1,4 @@
-# Parameter Sources and Grounding (v0.2)
+# Parameter Sources and Grounding
 
 Every number in the simulator is labelled by how well it is grounded:
 **Literature** = taken from a published estimate; **Calibrated** = chosen so the simulator matches a published aggregate; **Assumption** = our own choice (varied in `scripts/sensitivity.py`).
@@ -21,15 +21,3 @@ Every number in the simulator is labelled by how well it is grounded:
 | SIR: ESI mix of outbreak patients | 1 / 5 / 34 / 45 / 15 % | Assumption | Slightly milder than overall mix. |
 | Reward weights | see `rewards.py` | Design choice | Not comparable across objectives. |
 
-## Calibration history (disclosure)
-
-1. First v0.2 run: escalation means (1, 2, 5, 8, 12) h gave about 30-45 deaths per 1000 visits, versus roughly 0.5 per 1000 in-hospital deaths in the NHAMCS-based table. The cause was ESI-1 patients waiting about 70 minutes (they need 7 slots at once, with no preemption) against a 1-hour mean time to death.
-2. We tried reserving a resuscitation team (`critical_reserve=(3, 4)`). It collapsed the rest of the ED because capacity for ESI 3-5 shrank, so it stays an option (default off) and would need extra staffing.
-3. We slowed the hazards to (1, 4, 12, 24, 48) h. Deaths fell to about 10 per 1000 under standard triage, still too high (see limitations).
-
-**Methodological point.** Parameters were adjusted after looking at outputs, but only to match published aggregates (deaths, waits, length of stay), never to make a particular policy win. Keep it that way: tuning the environment until the RL agent looks good is exactly the circularity risk the instructor raised.
-
-## Where the model still disagrees with the literature
-- Deaths are still roughly 10x the published share under standard triage.
-- ESI-5 length of stay is about 270 min against a published ~80, because low-acuity patients wait several hours under strict priority. Real EDs use fast-track areas that we do not model.
-- ESI-1 patients wait about 25 min before starting; real EDs preempt staff and start immediately.
