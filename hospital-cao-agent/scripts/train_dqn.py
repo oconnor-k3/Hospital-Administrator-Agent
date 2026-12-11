@@ -5,7 +5,7 @@
 """Train prioritized Double DQN and compare it with heuristic baselines.
 
 Example:
-python3 scripts/train_dqn.py --config configs/large_ed_dqn.yaml --episodes 500
+python3 scripts/train_dqn.py --config configs/large_ed_acuity.yaml --episodes 500
 """
 
 import argparse
@@ -272,7 +272,7 @@ def main():
     for name, policy_class in ALL_BASELINES.items():
         print(f"Evaluating baseline: {name}")
         all_rows[name] = evaluate_baseline(
-            policy_class, cfg, test_seeds, args.seed
+            policy_class, cfg, test_seeds, args.eval_seed_start  # same Random baseline in every run
         )
 
     # The saved Q-learning checkpoint was trained for the Tiny environment only.
