@@ -105,7 +105,6 @@ The baseline and sensitivity scripts use the original arrival-ordered configs:
 - Python 3 (tested with 3.13)
 - git
 
-No GPU is needed. Everything runs on a CPU.
 
 ```bash
 # 1. Clone the repository and move into the project folder.
@@ -124,15 +123,7 @@ pip install -r requirements.txt
 python -m pytest -q
 ```
 
-The packages are `numpy`, `pyyaml`, `matplotlib`, `torch` and `pytest`. A conda environment
-works too: install the same five packages into it.
-
-The scripts add `src/` to the import path themselves, so there is no package to install.
-If you import `hospital_cao` from your own code, run it from `hospital-cao-agent/` with
-`PYTHONPATH=src`.
-
-**Windows users:** the Python scripts run as-is. The `.sh` experiment runners need a bash
-shell, such as Git Bash or WSL.
+The packages are `numpy`, `pyyaml`, `matplotlib`, `torch` and `pytest`.
 
 ---
 
@@ -182,30 +173,7 @@ action = 0                                  # start the patient in queue slot 0
 obs, reward, terminated, truncated, info = env.step(action)
 ```
 
-### 3.2 Regenerate the report figures from the included results (seconds)
-
-The 500-scenario test results the report cites are already in `results/test500/`. To rebuild
-the two summary figures from them:
-
-```bash
-python scripts/make_summary_figures.py
-#   -> results/summary_figures/fig1_vs_best_heuristic.png, fig2_heavy_load_deaths.png
-```
-
-### 3.3 Check the whole pipeline at a small size (about 15 seconds)
-
-This runs the same training, evaluation and analysis steps as the full experiment, with very
-short training, on one config:
-
-```bash
-CONFIGS=tiny OBJECTIVES=risk_weighted QL_EPISODES=40 QL_TINY_EPISODES=40 DQN_EPISODES=40 \
-  VAL_EPISODES=5 EVAL_EPISODES=5 JOBS=2 OUT=results/quick bash scripts/run_all_experiments.sh
-python scripts/evaluate_500.py --runs results/quick --out results/quick_test --episodes 10 \
-  --configs tiny --objectives risk_weighted --agents dqn q
-#   -> results/quick/analysis/report.md and results/quick_test/analysis/report.md
-```
-
-### 3.4 Full reproduction (several hours)
+### 3.2 Full reproduction (several hours)
 
 These commands produce every number in the report. Trained models are not stored in git, so
 they have to be trained again first. The times below are from our runs on a laptop CPU with 6
@@ -298,61 +266,10 @@ Result files are named `<method>_<config>_<reward>_s<training seed>`, where the 
 - `q2`: Q-learning v2
 - `qd`: the ablation (v1 state with the v2 discount)
 
----
 
-## Results
-
-`results/test500/analysis/report.md` holds the numbers to cite. It compares every model with
-every baseline and every other method on 500 test scenarios, including results across training
-seeds and flagged runs. Its first 100 scenarios reproduce the original test results exactly.
-"Tie" means within 2 standard errors of the best heuristic.
-
-- **No learned policy significantly beat the best heuristic in any setting.** Which heuristic
-  is best depends on the setting (Acuity Strict, Acuity First, FIFO or Shortest First). DQN
-  (first training seed) tied it in 9 of 15 settings and was worse in 6.
-- **Overloaded, risk-weighted:** DQN tied Shortest First with both training seeds (+28 ± 34 and
-  +12 ± 29), with **16–18% fewer deaths** (22.4 and 22.8 vs 27.2). This is the most robust
-  result.
-- **Large ED + surge, risk-weighted:** the two training seeds disagree. One ties Shortest First
-  with 20% fewer deaths. The other is worse (−356 ± 73) with 8% fewer deaths. Results here
-  depend on the training run.
-- **Large ED, risk-weighted:** DQN tied Acuity First with both seeds but did not reduce deaths.
-- **Light load** (tiny, small hospital, risk-weighted): DQN tied the sickest-first heuristics in
-  all three runs.
-- DQN fell short on all three surge rewards, and on throughput in the two small configs.
-- **Q-learning:**
-  - v1 was worse than the best heuristic in all 15 settings. Its capped state hid most of the
-    queue in crowded settings.
-  - v2 improved on v1 in 8 settings and was never worse, but was still below the best
-    heuristic in all 15.
-  - The ablation (v1 state, new discount) was worse than v1 in 6 settings and better in 3. So
-    v2's gain came from the state, not the discount.
-  - DQN beat v2 in 10 of 15 settings.
-- Several results that looked like ties or losses with 100 test scenarios turned out the other
-  way with 500, so cite the 500-scenario report.
-
-## Limitations
-- Q-learning states are abstractions. They leave out individual waiting times (v1),
-  in-treatment timers, time of day and the outbreak state, so the problem is not fully Markov
-  for the learner.
-- Actions are queue slots, and the patient in a slot can change as the queue changes.
-- DQN training is unstable: validation sometimes collapses and recovers. Keeping the best
-  validation checkpoint protects the reported model but adds a small selection optimism, which
-  is why results are reported on separate test seeds.
-- Most settings have one training seed. Only the four risk-weighted DQN settings have two, and
-  on the surge setting those two disagree.
-
-## History
-Earlier exploratory work is kept for reference:
-- the first Q-learning tuning experiments (`results/logs/q_learning_tuning_report.md`)
-- the first DQN pilot runs on each config (`results/logs/`)
-- the original prototype (`v0.1 of our MDP agent/`)
-
-These used different settings and seeds from the final grid, so don't mix their numbers with
-`results/test500/`.
 
 ---
 
 ## AI disclosure
-Claude (Anthropic) was asked to write this README, including a summary of the key project
-elements and of the data generated when the agents were evaluated against the baselines.
+Claude (Anthropic) was asked to draft this README, including a summary of the key project
+elements and of the data generated when the agents were evaluated against the baselines.  It was then edited substantially by the team.
