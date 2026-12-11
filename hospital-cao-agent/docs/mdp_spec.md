@@ -1,6 +1,16 @@
+<!--
+---------------------------------------------------------------------------
+Generative AI disclosure: Claude (Anthropic) was used to help draft the code in this project, as well as debugging syntax issues if the code broke.
+---------------------------------------------------------------------------
+-->
+
 # MDP Specification (v0.2, emergency-department testbed)
 
 Implemented in `src/hospital_cao/env/`. This is an ED resource-allocation **testbed**, not a clinical tool. Parameter provenance is in `docs/parameter_sources.md`.
+
+---------------------------------------------------------------------------
+Generative AI disclosure: Claude (Anthropic) was used to help draft the code in this file, as well as debugging syntax issues if the code broke.#
+---------------------------------------------------------------------------
 
 ## What changed from v0.1 (instructor and TA feedback)
 - Deterministic timers replaced by **per-tick probabilities**: waiting patients escalate with a hazard, and treatment succeeds only with some probability.
