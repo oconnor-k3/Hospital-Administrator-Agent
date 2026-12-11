@@ -36,13 +36,18 @@ def play_training_episode(env, agent, seed):
     while not done:
         state = agent.state(env)
         action = agent.act(env, explore=True)
+        t_before = env.t
         _, reward, terminated, truncated, info = env.step(action)
         done = bool(terminated or truncated)
 
         next_state = agent.state(env)
+        # Optional per-tick discount (as in DQN): discount only when the clock advanced.
+        discount = None
+        if agent.per_tick_discount:
+            discount = agent.gamma if env.t > t_before else 1.0
         agent.update(
             state, action, reward, next_state,
-            info["action_mask"], done,
+            info["action_mask"], done, discount=discount,
         )
         total_return += float(reward)
 
@@ -84,11 +89,23 @@ def main():
     parser.add_argument("--epsilon-min", type=float, default=0.05)
     parser.add_argument("--epsilon-decay", type=float, default=0.995)
     parser.add_argument("--max-count", type=int, default=2)
+    parser.add_argument("--state", choices=("v1", "v2"), default="v1",
+                        help="v1: exact resources + ESI counts capped at --max-count (original); "
+                             "v2: bucketed resources and queue counts + longest ESI 1-2 wait")
+    parser.add_argument("--per-tick-discount", action="store_true",
+                        help="discount by gamma only when the 15-minute clock advances (as DQN does)")
     parser.add_argument("--objective", choices=("risk_weighted", "throughput", "fairness"),
                         default=None, help="override objective; train a separate table per objective")
     parser.add_argument("--model", default="results/models/q_learning_tiny.json")
     parser.add_argument("--training-log", default="results/logs/q_learning_training.csv")
     parser.add_argument("--comparison-log", default="results/logs/q_learning_comparison.csv")
+    parser.add_argument("--eval-seed-start", type=int, default=None,
+                        help="first held-out test seed (default: seed + episodes)")
+    parser.add_argument("--validation-episodes", type=int, default=0,
+                        help="greedy validation episodes per checkpoint; 0 disables checkpoint selection")
+    parser.add_argument("--validation-seed-start", type=int, default=1123)
+    parser.add_argument("--eval-interval", type=int, default=1000,
+                        help="training episodes between validation checkpoints")
     args = parser.parse_args()
 
     if args.episodes < 1 or args.eval_episodes < 1:
@@ -105,7 +122,13 @@ def main():
         train_env.n_actions, alpha=args.alpha, gamma=args.gamma,
         epsilon=args.epsilon, epsilon_min=args.epsilon_min,
         epsilon_decay=args.epsilon_decay, max_count=args.max_count, seed=args.seed,
+        state_version=args.state, per_tick_discount=args.per_tick_discount,
     )
+
+    validation_seeds = [args.validation_seed_start + i for i in range(args.validation_episodes)]
+    validation_rows = []
+    best_validation = -float("inf")
+    best_path = ROOT / (args.model + ".best")
 
     train_rows = []
     progress_every = max(1, args.episodes // 10)
@@ -123,6 +146,32 @@ def main():
                 f"epsilon={agent.epsilon:.3f} | "
                 f"recent mean return={mean(recent, 'return'):.3f}"
             )
+        if validation_seeds and ((episode + 1) % args.eval_interval == 0
+                                 or episode + 1 == args.episodes):
+            val_env = HospitalEnv(cfg)
+            val = [play_greedy_episode(val_env, agent, s) for s in validation_seeds]
+            val_return = mean(val, "return")
+            validation_rows.append({
+                "episode": episode + 1,
+                "validation_mean_return": val_return,
+                "validation_mean_deaths": mean(val, "deaths"),
+                "validation_mean_treated": mean(val, "treated"),
+                "validation_mean_wait_hours": mean(val, "mean_wait_hours"),
+            })
+            if val_return > best_validation:
+                best_validation = val_return
+                agent.save(best_path)
+            print(f"Validation at episode {episode + 1}: mean return={val_return:.3f} "
+                  f"(best={best_validation:.3f})")
+
+    if validation_seeds:
+        # Use the checkpoint chosen on validation seeds, not simply the last one.
+        agent = QLearningAgent.load(best_path, seed=args.seed)
+        (ROOT / args.training_log).parent.mkdir(parents=True, exist_ok=True)
+        with (ROOT / (args.training_log + ".validation.csv")).open("w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=list(validation_rows[0]))
+            writer.writeheader()
+            writer.writerows(validation_rows)
 
     model_path = ROOT / args.model
     agent.save(model_path)
@@ -134,9 +183,13 @@ def main():
         writer.writerows(train_rows)
 
     # Held-out seeds: never used for Q-learning updates.
-    eval_seeds = [args.seed + args.episodes + i for i in range(args.eval_episodes)]
+    eval_start = args.eval_seed_start if args.eval_seed_start is not None else args.seed + args.episodes
+    eval_seeds = [eval_start + i for i in range(args.eval_episodes)]
+
     eval_env = HospitalEnv(cfg)
     q_rows = [play_greedy_episode(eval_env, agent, seed) for seed in eval_seeds]
+    per_seed_rows = [{"policy": "q_learning", "seed": sd, **{k: r[k] for k in METRICS}}
+                     for sd, r in zip(eval_seeds, q_rows)]
 
     comparison_rows = []
     for key in METRICS:
@@ -150,7 +203,7 @@ def main():
     # Same held-out episode seeds for every baseline, making comparisons paired.
     for name, policy_class in ALL_BASELINES.items():
         baseline_rows = []
-        policy = policy_class(seed=args.seed)
+        policy = policy_class(seed=eval_start)  # same Random baseline in every run
         env = HospitalEnv(cfg)
         for seed in eval_seeds:
             env.reset(seed=seed)
@@ -163,6 +216,7 @@ def main():
             row = env.summary()
             row["return"] = total_return
             baseline_rows.append(row)
+            per_seed_rows.append({"policy": name, "seed": seed, **{k: row[k] for k in METRICS}})
         for key in METRICS:
             comparison_rows.append({
                 "policy": name,
@@ -177,6 +231,11 @@ def main():
         writer = csv.DictWriter(f, fieldnames=["policy", "objective", "metric", "mean"])
         writer.writeheader()
         writer.writerows(comparison_rows)
+
+    with (ROOT / (args.comparison_log + ".per_seed.csv")).open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=list(per_seed_rows[0]))
+        writer.writeheader()
+        writer.writerows(per_seed_rows)
 
     print(f"\nEvaluation on {args.eval_episodes} held-out seeds | objective={cfg.objective}")
     print(f"{'policy':<16}" + "".join(f"{m:>20}" for m in METRICS))
