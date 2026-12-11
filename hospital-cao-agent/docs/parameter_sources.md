@@ -29,4 +29,6 @@ Verify every citation yourselves before the final summary. These were located by
 | SIR: ESI mix of outbreak patients | 1 / 5 / 34 / 45 / 15 % | Assumption | Slightly milder than overall mix. |
 | Reward weights | see `rewards.py` | Design choice | Not comparable across objectives. |
 
-\
+## AI disclosure
+Claude (Anthropic) was used to draft this README, including a summary of the key project
+elements and to organize the data generated when the agents were evaluated against the baselines.  It was then edited substantially by the team.
