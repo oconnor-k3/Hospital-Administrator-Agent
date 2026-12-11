@@ -269,4 +269,4 @@ Result files are named `<method>_<config>_<reward>_s<training seed>`, where the 
 
 ## AI disclosure
 Claude (Anthropic) was asked to draft this README, including a summary of the key project
-elements and of the data generated when the agents were evaluated against the baselines.  It was then edited substantially by the team.
+elements and to organize the data generated when the agents were evaluated against the baselines.  It was then edited substantially by the team.
