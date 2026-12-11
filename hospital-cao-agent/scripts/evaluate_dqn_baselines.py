@@ -6,7 +6,7 @@
 
 Run from the repository root:
 python3 scripts/evaluate_dqn_baselines.py \
-  --config configs/overloaded_dqn.yaml \
+  --config configs/overloaded_acuity.yaml \
   --model results/models/dqn_overloaded_pilot.pt.best \
   --episodes 200 --seed-start 10000 \
   --output results/logs/dqn_overloaded_all_baselines.csv
