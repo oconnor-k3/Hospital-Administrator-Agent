@@ -1,0 +1,54 @@
+Training DQN on config: configs/overloaded_acuity.yaml
+Objective: throughput
+Episodes: 3000
+Validation at episode 150: mean return=275.770 (best=275.770)
+Training 300/3000 | epsilon=0.607 | recent return=263.210 | mean loss=0.0509
+Validation at episode 300: mean return=285.110 (best=285.110)
+Validation at episode 450: mean return=284.970 (best=285.110)
+Training 600/3000 | epsilon=0.368 | recent return=271.590 | mean loss=0.0435
+Validation at episode 600: mean return=276.500 (best=285.110)
+Validation at episode 750: mean return=274.000 (best=285.110)
+Training 900/3000 | epsilon=0.224 | recent return=275.910 | mean loss=0.0323
+Validation at episode 900: mean return=274.340 (best=285.110)
+Validation at episode 1050: mean return=285.490 (best=285.490)
+Training 1200/3000 | epsilon=0.136 | recent return=278.900 | mean loss=0.0314
+Validation at episode 1200: mean return=283.260 (best=285.490)
+Validation at episode 1350: mean return=284.850 (best=285.490)
+Training 1500/3000 | epsilon=0.082 | recent return=278.380 | mean loss=0.0336
+Validation at episode 1500: mean return=278.520 (best=285.490)
+Validation at episode 1650: mean return=279.260 (best=285.490)
+Training 1800/3000 | epsilon=0.050 | recent return=280.770 | mean loss=0.0285
+Validation at episode 1800: mean return=279.260 (best=285.490)
+Validation at episode 1950: mean return=281.260 (best=285.490)
+Training 2100/3000 | epsilon=0.050 | recent return=278.650 | mean loss=0.0297
+Validation at episode 2100: mean return=280.710 (best=285.490)
+Validation at episode 2250: mean return=285.320 (best=285.490)
+Training 2400/3000 | epsilon=0.050 | recent return=278.480 | mean loss=0.0291
+Validation at episode 2400: mean return=279.970 (best=285.490)
+Validation at episode 2550: mean return=288.160 (best=288.160)
+Training 2700/3000 | epsilon=0.050 | recent return=280.090 | mean loss=0.0267
+Validation at episode 2700: mean return=273.010 (best=288.160)
+Validation at episode 2850: mean return=277.240 (best=288.160)
+Training 3000/3000 | epsilon=0.050 | recent return=280.310 | mean loss=0.0279
+Validation at episode 3000: mean return=284.930 (best=288.160)
+Saved best DQN model to: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/runs/models/dqn_overloaded_acuity_throughput_s1.pt
+Evaluating baseline: random
+Evaluating baseline: fifo
+Evaluating baseline: acuity_first
+Evaluating baseline: acuity_strict
+Evaluating baseline: shortest_first
+Skipping Tiny Q-learning checkpoint: this is not the Tiny config.
+
+HELD-OUT EVALUATION: mean results across policies
+Policy                         Return    Treated    Deaths    Mean wait
+----------------------------------------------------------------------------
+dqn                             287.000    287.000    24.750       1.091
+random                          245.550    245.550    28.180       3.756
+fifo                            255.240    255.240    26.750       3.686
+acuity_first                    179.620    179.620    37.060       6.772
+acuity_strict                   142.680    142.680    58.870       7.381
+shortest_first                  287.760    287.760    27.110       0.754
+
+Training log: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/runs/logs/dqn_overloaded_acuity_throughput_s1_training.csv
+Validation log: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/runs/logs/dqn_overloaded_acuity_throughput_s1_training.csv.validation.csv
+Comparison log: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/runs/logs/dqn_overloaded_acuity_throughput_s1_comparison.csv

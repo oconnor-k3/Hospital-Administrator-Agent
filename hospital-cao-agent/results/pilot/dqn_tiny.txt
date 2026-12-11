@@ -1,0 +1,42 @@
+Training DQN on config: configs/tiny.yaml
+Objective: risk_weighted
+Episodes: 2000
+Training 200/2000 | epsilon=0.607 | recent return=-0.051 | mean loss=0.9364
+Validation at episode 250: mean return=12.747 (best=12.747)
+Training 400/2000 | epsilon=0.368 | recent return=-0.863 | mean loss=0.6156
+Validation at episode 500: mean return=22.278 (best=22.278)
+Training 600/2000 | epsilon=0.224 | recent return=1.090 | mean loss=0.3723
+Validation at episode 750: mean return=9.512 (best=22.278)
+Training 800/2000 | epsilon=0.136 | recent return=12.504 | mean loss=0.2102
+Training 1000/2000 | epsilon=0.082 | recent return=13.498 | mean loss=0.2038
+Validation at episode 1000: mean return=24.268 (best=24.268)
+Training 1200/2000 | epsilon=0.050 | recent return=0.960 | mean loss=0.1945
+Validation at episode 1250: mean return=8.050 (best=24.268)
+Training 1400/2000 | epsilon=0.050 | recent return=8.856 | mean loss=0.1885
+Validation at episode 1500: mean return=1.939 (best=24.268)
+Training 1600/2000 | epsilon=0.050 | recent return=10.891 | mean loss=0.1981
+Validation at episode 1750: mean return=12.241 (best=24.268)
+Training 1800/2000 | epsilon=0.050 | recent return=16.744 | mean loss=0.1885
+Training 2000/2000 | epsilon=0.050 | recent return=25.521 | mean loss=0.1907
+Validation at episode 2000: mean return=11.928 (best=24.268)
+Saved best DQN model to: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/pilot/dqn_tiny.pt
+Evaluating baseline: random
+Evaluating baseline: fifo
+Evaluating baseline: acuity_first
+Evaluating baseline: acuity_strict
+Evaluating baseline: shortest_first
+
+HELD-OUT EVALUATION: mean results across policies
+Policy                         Return    Treated    Deaths    Mean wait
+----------------------------------------------------------------------------
+dqn                              21.320     32.970     0.940       1.192
+random                          -30.529     33.580     1.830       1.353
+fifo                            -10.297     35.220     1.550       1.047
+acuity_first                      6.114     34.110     1.270       1.108
+acuity_strict                    28.174     31.350     0.740       1.259
+shortest_first                  -40.093     37.580     2.190       0.735
+q_learning_existing_checkpoint    3.054     32.290     1.200       1.251
+
+Training log: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/pilot/dqn_tiny_training.csv
+Validation log: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/pilot/dqn_tiny_training.csv.validation.csv
+Comparison log: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/pilot/dqn_tiny_comparison.csv

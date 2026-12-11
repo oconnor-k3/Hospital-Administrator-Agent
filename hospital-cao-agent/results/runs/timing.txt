@@ -1,0 +1,70 @@
+30 runs, 6 at a time. Started Thu Dec 10 01:34:55 EST 2026
+done in 16 min: dqn_tiny_risk_weighted_s1.pt
+done in 16 min: dqn_tiny_fairness_s1.pt
+done in 16 min: dqn_tiny_throughput_s1.pt
+done in 65 min: dqn_small_hospital_acuity_risk_weighted_s1.pt
+done in 65 min: dqn_small_hospital_acuity_fairness_s1.pt
+done in 67 min: dqn_small_hospital_acuity_throughput_s1.pt
+done in 69 min: dqn_overloaded_acuity_risk_weighted_s1.pt
+done in 75 min: dqn_overloaded_acuity_throughput_s1.pt
+done in 75 min: dqn_overloaded_acuity_fairness_s1.pt
+done in 93 min: dqn_large_ed_acuity_risk_weighted_s1.pt
+done in 2 min: q_tiny_risk_weighted_s1.json
+done in 97 min: dqn_large_ed_acuity_throughput_s1.pt
+done in 2 min: q_tiny_throughput_s1.json
+done in 95 min: dqn_large_ed_acuity_fairness_s1.pt
+done in 2 min: q_tiny_fairness_s1.json
+done in 7 min: q_small_hospital_acuity_risk_weighted_s1.json
+done in 7 min: q_small_hospital_acuity_throughput_s1.json
+done in 7 min: q_small_hospital_acuity_fairness_s1.json
+done in 93 min: dqn_large_ed_surge_acuity_risk_weighted_s1.pt
+done in 19 min: q_overloaded_acuity_risk_weighted_s1.json
+done in 19 min: q_overloaded_acuity_throughput_s1.json
+done in 17 min: q_overloaded_acuity_fairness_s1.json
+done in 99 min: dqn_large_ed_surge_acuity_fairness_s1.pt
+done in 105 min: dqn_large_ed_surge_acuity_throughput_s1.pt
+done in 20 min: q_large_ed_acuity_risk_weighted_s1.json
+done in 20 min: q_large_ed_acuity_fairness_s1.json
+done in 21 min: q_large_ed_acuity_throughput_s1.json
+done in 40 min: q_large_ed_surge_acuity_risk_weighted_s1.json
+done in 42 min: q_large_ed_surge_acuity_throughput_s1.json
+done in 38 min: q_large_ed_surge_acuity_fairness_s1.json
+Finished Thu Dec 10 05:30:44 EST 2026
+4 runs, 4 at a time. Started Thu Dec 10 13:02:55 EST 2026
+done in 13 min: dqn_tiny_risk_weighted_s2.pt
+done in 53 min: dqn_overloaded_acuity_risk_weighted_s2.pt
+done in 71 min: dqn_large_ed_acuity_risk_weighted_s2.pt
+done in 74 min: dqn_large_ed_surge_acuity_risk_weighted_s2.pt
+Finished Thu Dec 10 14:17:39 EST 2026
+Q-learning v2 + ablation: 30 runs, 6 at a time. Started Thu Dec 10 16:08:14 EST 2026
+done in 38 min: qd_large_ed_surge_acuity_throughput_s1.json
+done in 38 min: q2_large_ed_surge_acuity_fairness_s1.json
+done in 39 min: qd_large_ed_surge_acuity_fairness_s1.json
+done in 41 min: qd_large_ed_surge_acuity_risk_weighted_s1.json
+done in 43 min: q2_large_ed_surge_acuity_risk_weighted_s1.json
+done in 43 min: q2_large_ed_surge_acuity_throughput_s1.json
+done in 19 min: q2_large_ed_acuity_throughput_s1.json
+done in 21 min: q2_large_ed_acuity_risk_weighted_s1.json
+done in 21 min: qd_large_ed_acuity_risk_weighted_s1.json
+done in 19 min: qd_large_ed_acuity_throughput_s1.json
+done in 20 min: q2_large_ed_acuity_fairness_s1.json
+done in 20 min: qd_large_ed_acuity_fairness_s1.json
+done in 19 min: qd_overloaded_acuity_risk_weighted_s1.json
+done in 17 min: qd_overloaded_acuity_throughput_s1.json
+done in 19 min: q2_overloaded_acuity_throughput_s1.json
+done in 21 min: q2_overloaded_acuity_risk_weighted_s1.json
+done in 18 min: q2_overloaded_acuity_fairness_s1.json
+done in 18 min: qd_overloaded_acuity_fairness_s1.json
+done in 8 min: qd_small_hospital_acuity_risk_weighted_s1.json
+done in 9 min: q2_small_hospital_acuity_risk_weighted_s1.json
+done in 8 min: q2_small_hospital_acuity_throughput_s1.json
+done in 7 min: qd_small_hospital_acuity_throughput_s1.json
+done in 2 min: q2_tiny_risk_weighted_s1.json
+done in 2 min: qd_tiny_risk_weighted_s1.json
+done in 2 min: qd_tiny_throughput_s1.json
+done in 2 min: q2_tiny_throughput_s1.json
+done in 8 min: q2_small_hospital_acuity_fairness_s1.json
+done in 7 min: qd_small_hospital_acuity_fairness_s1.json
+done in 2 min: q2_tiny_fairness_s1.json
+done in 2 min: qd_tiny_fairness_s1.json
+Finished Thu Dec 10 17:40:22 EST 2026

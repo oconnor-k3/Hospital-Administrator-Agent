@@ -1,0 +1,54 @@
+Training DQN on config: configs/small_hospital_acuity.yaml
+Objective: throughput
+Episodes: 3000
+Validation at episode 150: mean return=169.360 (best=169.360)
+Training 300/3000 | epsilon=0.607 | recent return=200.610 | mean loss=0.0511
+Validation at episode 300: mean return=182.200 (best=182.200)
+Validation at episode 450: mean return=191.630 (best=191.630)
+Training 600/3000 | epsilon=0.368 | recent return=192.370 | mean loss=0.0746
+Validation at episode 600: mean return=194.980 (best=194.980)
+Validation at episode 750: mean return=192.920 (best=194.980)
+Training 900/3000 | epsilon=0.224 | recent return=204.450 | mean loss=0.0434
+Validation at episode 900: mean return=195.330 (best=195.330)
+Validation at episode 1050: mean return=193.210 (best=195.330)
+Training 1200/3000 | epsilon=0.136 | recent return=202.840 | mean loss=0.0319
+Validation at episode 1200: mean return=205.190 (best=205.190)
+Validation at episode 1350: mean return=204.670 (best=205.190)
+Training 1500/3000 | epsilon=0.082 | recent return=205.000 | mean loss=0.0314
+Validation at episode 1500: mean return=190.310 (best=205.190)
+Validation at episode 1650: mean return=190.120 (best=205.190)
+Training 1800/3000 | epsilon=0.050 | recent return=201.780 | mean loss=0.0312
+Validation at episode 1800: mean return=205.810 (best=205.810)
+Validation at episode 1950: mean return=202.930 (best=205.810)
+Training 2100/3000 | epsilon=0.050 | recent return=203.060 | mean loss=0.0313
+Validation at episode 2100: mean return=201.750 (best=205.810)
+Validation at episode 2250: mean return=196.690 (best=205.810)
+Training 2400/3000 | epsilon=0.050 | recent return=198.980 | mean loss=0.0363
+Validation at episode 2400: mean return=195.420 (best=205.810)
+Validation at episode 2550: mean return=194.800 (best=205.810)
+Training 2700/3000 | epsilon=0.050 | recent return=202.520 | mean loss=0.0321
+Validation at episode 2700: mean return=199.920 (best=205.810)
+Validation at episode 2850: mean return=195.010 (best=205.810)
+Training 3000/3000 | epsilon=0.050 | recent return=203.140 | mean loss=0.0293
+Validation at episode 3000: mean return=204.030 (best=205.810)
+Saved best DQN model to: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/runs/models/dqn_small_hospital_acuity_throughput_s1.pt
+Evaluating baseline: random
+Evaluating baseline: fifo
+Evaluating baseline: acuity_first
+Evaluating baseline: acuity_strict
+Evaluating baseline: shortest_first
+Skipping Tiny Q-learning checkpoint: this is not the Tiny config.
+
+HELD-OUT EVALUATION: mean results across policies
+Policy                         Return    Treated    Deaths    Mean wait
+----------------------------------------------------------------------------
+dqn                             206.640    206.640     6.310       0.980
+random                          203.730    203.730     5.510       0.666
+fifo                            209.870    209.870     3.770       0.448
+acuity_first                    207.720    207.720     2.030       0.766
+acuity_strict                   205.580    205.580     1.980       0.966
+shortest_first                  206.830    206.830     5.240       0.202
+
+Training log: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/runs/logs/dqn_small_hospital_acuity_throughput_s1_training.csv
+Validation log: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/runs/logs/dqn_small_hospital_acuity_throughput_s1_training.csv.validation.csv
+Comparison log: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/runs/logs/dqn_small_hospital_acuity_throughput_s1_comparison.csv

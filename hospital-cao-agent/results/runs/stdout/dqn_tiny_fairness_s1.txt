@@ -1,0 +1,54 @@
+Training DQN on config: configs/tiny.yaml
+Objective: fairness
+Episodes: 3000
+Validation at episode 150: mean return=-4.963 (best=-4.963)
+Training 300/3000 | epsilon=0.607 | recent return=4.580 | mean loss=0.0855
+Validation at episode 300: mean return=8.920 (best=8.920)
+Validation at episode 450: mean return=8.744 (best=8.920)
+Training 600/3000 | epsilon=0.368 | recent return=4.973 | mean loss=0.0404
+Validation at episode 600: mean return=7.707 (best=8.920)
+Validation at episode 750: mean return=8.797 (best=8.920)
+Training 900/3000 | epsilon=0.224 | recent return=6.564 | mean loss=0.0240
+Validation at episode 900: mean return=7.147 (best=8.920)
+Validation at episode 1050: mean return=4.095 (best=8.920)
+Training 1200/3000 | epsilon=0.136 | recent return=8.719 | mean loss=0.0225
+Validation at episode 1200: mean return=9.500 (best=9.500)
+Validation at episode 1350: mean return=8.253 (best=9.500)
+Training 1500/3000 | epsilon=0.082 | recent return=5.525 | mean loss=0.0222
+Validation at episode 1500: mean return=7.483 (best=9.500)
+Validation at episode 1650: mean return=6.372 (best=9.500)
+Training 1800/3000 | epsilon=0.050 | recent return=6.721 | mean loss=0.0249
+Validation at episode 1800: mean return=7.630 (best=9.500)
+Validation at episode 1950: mean return=10.206 (best=10.206)
+Training 2100/3000 | epsilon=0.050 | recent return=7.264 | mean loss=0.0233
+Validation at episode 2100: mean return=8.245 (best=10.206)
+Validation at episode 2250: mean return=7.089 (best=10.206)
+Training 2400/3000 | epsilon=0.050 | recent return=6.707 | mean loss=0.0219
+Validation at episode 2400: mean return=8.770 (best=10.206)
+Validation at episode 2550: mean return=7.624 (best=10.206)
+Training 2700/3000 | epsilon=0.050 | recent return=6.809 | mean loss=0.0237
+Validation at episode 2700: mean return=8.394 (best=10.206)
+Validation at episode 2850: mean return=7.331 (best=10.206)
+Training 3000/3000 | epsilon=0.050 | recent return=8.818 | mean loss=0.0237
+Validation at episode 3000: mean return=9.457 (best=10.206)
+Saved best DQN model to: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/runs/models/dqn_tiny_fairness_s1.pt
+Evaluating baseline: random
+Evaluating baseline: fifo
+Evaluating baseline: acuity_first
+Evaluating baseline: acuity_strict
+Evaluating baseline: shortest_first
+
+HELD-OUT EVALUATION: mean results across policies
+Policy                         Return    Treated    Deaths    Mean wait
+----------------------------------------------------------------------------
+dqn                               8.584     34.240     1.260       1.024
+random                            3.258     32.400     1.920       1.430
+fifo                              8.183     35.220     1.550       1.047
+acuity_first                      7.849     34.110     1.270       1.108
+acuity_strict                     7.214     31.350     0.740       1.259
+shortest_first                    7.204     37.580     2.190       0.735
+q_learning_existing_checkpoint    6.701     32.290     1.200       1.251
+
+Training log: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/runs/logs/dqn_tiny_fairness_s1_training.csv
+Validation log: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/runs/logs/dqn_tiny_fairness_s1_training.csv.validation.csv
+Comparison log: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/runs/logs/dqn_tiny_fairness_s1_comparison.csv

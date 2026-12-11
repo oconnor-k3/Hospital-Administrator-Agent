@@ -1,0 +1,54 @@
+Training DQN on config: configs/tiny.yaml
+Objective: throughput
+Episodes: 3000
+Validation at episode 150: mean return=34.530 (best=34.530)
+Training 300/3000 | epsilon=0.607 | recent return=34.710 | mean loss=0.0418
+Validation at episode 300: mean return=31.470 (best=34.530)
+Validation at episode 450: mean return=34.180 (best=34.530)
+Training 600/3000 | epsilon=0.368 | recent return=34.390 | mean loss=0.0267
+Validation at episode 600: mean return=34.950 (best=34.950)
+Validation at episode 750: mean return=34.220 (best=34.950)
+Training 900/3000 | epsilon=0.224 | recent return=34.690 | mean loss=0.0196
+Validation at episode 900: mean return=33.420 (best=34.950)
+Validation at episode 1050: mean return=33.560 (best=34.950)
+Training 1200/3000 | epsilon=0.136 | recent return=34.350 | mean loss=0.0196
+Validation at episode 1200: mean return=32.080 (best=34.950)
+Validation at episode 1350: mean return=33.450 (best=34.950)
+Training 1500/3000 | epsilon=0.082 | recent return=34.650 | mean loss=0.0196
+Validation at episode 1500: mean return=32.710 (best=34.950)
+Validation at episode 1650: mean return=34.230 (best=34.950)
+Training 1800/3000 | epsilon=0.050 | recent return=33.860 | mean loss=0.0201
+Validation at episode 1800: mean return=34.310 (best=34.950)
+Validation at episode 1950: mean return=35.550 (best=35.550)
+Training 2100/3000 | epsilon=0.050 | recent return=34.090 | mean loss=0.0178
+Validation at episode 2100: mean return=35.250 (best=35.550)
+Validation at episode 2250: mean return=34.760 (best=35.550)
+Training 2400/3000 | epsilon=0.050 | recent return=34.070 | mean loss=0.0183
+Validation at episode 2400: mean return=35.400 (best=35.550)
+Validation at episode 2550: mean return=34.750 (best=35.550)
+Training 2700/3000 | epsilon=0.050 | recent return=35.220 | mean loss=0.0188
+Validation at episode 2700: mean return=34.980 (best=35.550)
+Validation at episode 2850: mean return=33.290 (best=35.550)
+Training 3000/3000 | epsilon=0.050 | recent return=34.150 | mean loss=0.0202
+Validation at episode 3000: mean return=33.890 (best=35.550)
+Saved best DQN model to: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/runs/models/dqn_tiny_throughput_s1.pt
+Evaluating baseline: random
+Evaluating baseline: fifo
+Evaluating baseline: acuity_first
+Evaluating baseline: acuity_strict
+Evaluating baseline: shortest_first
+
+HELD-OUT EVALUATION: mean results across policies
+Policy                         Return    Treated    Deaths    Mean wait
+----------------------------------------------------------------------------
+dqn                              35.660     35.660     2.130       1.124
+random                           32.400     32.400     1.920       1.430
+fifo                             35.220     35.220     1.550       1.047
+acuity_first                     34.110     34.110     1.270       1.108
+acuity_strict                    31.350     31.350     0.740       1.259
+shortest_first                   37.580     37.580     2.190       0.735
+q_learning_existing_checkpoint   32.290     32.290     1.200       1.251
+
+Training log: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/runs/logs/dqn_tiny_throughput_s1_training.csv
+Validation log: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/runs/logs/dqn_tiny_throughput_s1_training.csv.validation.csv
+Comparison log: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/runs/logs/dqn_tiny_throughput_s1_comparison.csv

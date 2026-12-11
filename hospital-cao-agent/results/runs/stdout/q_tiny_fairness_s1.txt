@@ -1,0 +1,43 @@
+Validation at episode 2500: mean return=3.437 (best=3.437)
+Training 5000/50000 | epsilon=0.607 | recent mean return=4.705
+Validation at episode 5000: mean return=4.869 (best=4.869)
+Validation at episode 7500: mean return=4.311 (best=4.869)
+Training 10000/50000 | epsilon=0.368 | recent mean return=7.345
+Validation at episode 10000: mean return=6.124 (best=6.124)
+Validation at episode 12500: mean return=6.455 (best=6.455)
+Training 15000/50000 | epsilon=0.223 | recent mean return=8.038
+Validation at episode 15000: mean return=7.791 (best=7.791)
+Validation at episode 17500: mean return=6.525 (best=7.791)
+Training 20000/50000 | epsilon=0.135 | recent mean return=6.391
+Validation at episode 20000: mean return=9.137 (best=9.137)
+Validation at episode 22500: mean return=7.938 (best=9.137)
+Training 25000/50000 | epsilon=0.082 | recent mean return=6.281
+Validation at episode 25000: mean return=8.531 (best=9.137)
+Validation at episode 27500: mean return=8.448 (best=9.137)
+Training 30000/50000 | epsilon=0.050 | recent mean return=7.895
+Validation at episode 30000: mean return=8.078 (best=9.137)
+Validation at episode 32500: mean return=8.865 (best=9.137)
+Training 35000/50000 | epsilon=0.050 | recent mean return=5.903
+Validation at episode 35000: mean return=7.995 (best=9.137)
+Validation at episode 37500: mean return=6.489 (best=9.137)
+Training 40000/50000 | epsilon=0.050 | recent mean return=8.424
+Validation at episode 40000: mean return=7.678 (best=9.137)
+Validation at episode 42500: mean return=7.774 (best=9.137)
+Training 45000/50000 | epsilon=0.050 | recent mean return=5.669
+Validation at episode 45000: mean return=9.006 (best=9.137)
+Validation at episode 47500: mean return=5.634 (best=9.137)
+Training 50000/50000 | epsilon=0.050 | recent mean return=7.986
+Validation at episode 50000: mean return=8.332 (best=9.137)
+
+Evaluation on 100 held-out seeds | objective=fairness
+policy                        return             treated              deaths         escalations  treatment_failures     mean_wait_hours         doctor_util          mean_queue
+q_learning                     6.550              32.060               1.150               5.960               0.860               1.265               0.540               3.991
+random                         3.258              32.400               1.920               5.330               0.850               1.430               0.504               3.802
+fifo                           8.183              35.220               1.550               3.970               0.720               1.047               0.530               2.717
+acuity_first                   7.849              34.110               1.270               4.330               0.700               1.108               0.548               3.256
+acuity_strict                  7.214              31.350               0.740               5.340               0.870               1.259               0.541               4.248
+shortest_first                 7.204              37.580               2.190               3.270               0.700               0.735               0.513               1.790
+
+Saved Q-table: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/runs/models/q_tiny_fairness_s1.json
+Saved training log: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/runs/logs/q_tiny_fairness_s1_training.csv
+Saved comparison: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/runs/logs/q_tiny_fairness_s1_comparison.csv

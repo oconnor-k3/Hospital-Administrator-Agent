@@ -1,0 +1,54 @@
+Training DQN on config: configs/large_ed_surge_acuity.yaml
+Objective: risk_weighted
+Episodes: 3000
+Validation at episode 150: mean return=-2183.506 (best=-2183.506)
+Training 300/3000 | epsilon=0.607 | recent return=-1739.840 | mean loss=3.8028
+Validation at episode 300: mean return=-2673.326 (best=-2183.506)
+Validation at episode 450: mean return=-1683.109 (best=-1683.109)
+Training 600/3000 | epsilon=0.368 | recent return=-1620.529 | mean loss=3.0213
+Validation at episode 600: mean return=-1449.207 (best=-1449.207)
+Validation at episode 750: mean return=-1467.284 (best=-1449.207)
+Training 900/3000 | epsilon=0.224 | recent return=-2150.873 | mean loss=2.6884
+Validation at episode 900: mean return=-1733.820 (best=-1449.207)
+Validation at episode 1050: mean return=-1412.082 (best=-1412.082)
+Training 1200/3000 | epsilon=0.136 | recent return=-1773.435 | mean loss=2.6238
+Validation at episode 1200: mean return=-1436.390 (best=-1412.082)
+Validation at episode 1350: mean return=-1620.985 (best=-1412.082)
+Training 1500/3000 | epsilon=0.082 | recent return=-1765.807 | mean loss=2.3011
+Validation at episode 1500: mean return=-1889.267 (best=-1412.082)
+Validation at episode 1650: mean return=-1598.336 (best=-1412.082)
+Training 1800/3000 | epsilon=0.050 | recent return=-1464.432 | mean loss=2.0877
+Validation at episode 1800: mean return=-1285.632 (best=-1285.632)
+Validation at episode 1950: mean return=-1629.771 (best=-1285.632)
+Training 2100/3000 | epsilon=0.050 | recent return=-1303.652 | mean loss=2.2145
+Validation at episode 2100: mean return=-1204.771 (best=-1204.771)
+Validation at episode 2250: mean return=-1307.345 (best=-1204.771)
+Training 2400/3000 | epsilon=0.050 | recent return=-1451.742 | mean loss=2.1215
+Validation at episode 2400: mean return=-1376.736 (best=-1204.771)
+Validation at episode 2550: mean return=-1770.706 (best=-1204.771)
+Training 2700/3000 | epsilon=0.050 | recent return=-1960.584 | mean loss=2.3624
+Validation at episode 2700: mean return=-1672.496 (best=-1204.771)
+Validation at episode 2850: mean return=-1565.957 (best=-1204.771)
+Training 3000/3000 | epsilon=0.050 | recent return=-2112.161 | mean loss=2.6982
+Validation at episode 3000: mean return=-1709.808 (best=-1204.771)
+Saved best DQN model to: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/runs/models/dqn_large_ed_surge_acuity_risk_weighted_s1.pt
+Evaluating baseline: random
+Evaluating baseline: fifo
+Evaluating baseline: acuity_first
+Evaluating baseline: acuity_strict
+Evaluating baseline: shortest_first
+Skipping Tiny Q-learning checkpoint: this is not the Tiny config.
+
+HELD-OUT EVALUATION: mean results across policies
+Policy                         Return    Treated    Deaths    Mean wait
+----------------------------------------------------------------------------
+dqn                            -1228.678    412.870    33.290       4.072
+random                         -1516.852    440.990    41.020       2.891
+fifo                           -1566.682    444.930    42.100       3.353
+acuity_first                   -2807.874    357.590    57.110       4.424
+acuity_strict                  -4777.116    309.540    88.350       5.505
+shortest_first                 -1083.242    525.650    39.640       0.645
+
+Training log: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/runs/logs/dqn_large_ed_surge_acuity_risk_weighted_s1_training.csv
+Validation log: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/runs/logs/dqn_large_ed_surge_acuity_risk_weighted_s1_training.csv.validation.csv
+Comparison log: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/runs/logs/dqn_large_ed_surge_acuity_risk_weighted_s1_comparison.csv

@@ -1,0 +1,91 @@
+first,second,config,objective,seed,n,diff,se,z,wins,verdict
+DQN,Q-learning,tiny,risk_weighted,1,100,9.226250000000004,10.788066941602183,0.855227359075858,57,tie
+DQN,Q-learning v2,tiny,risk_weighted,1,100,-3.099499999999998,8.993200068508552,-0.3446492879496258,48,tie
+DQN,Q-learning (tick discount only),tiny,risk_weighted,1,100,4.996750000000001,9.846873538615178,0.5074453307849349,56,tie
+Q-learning v2,Q-learning,tiny,risk_weighted,1,100,12.325750000000003,9.928250439072048,1.2414825830231615,57,tie
+Q-learning v2,Q-learning (tick discount only),tiny,risk_weighted,1,100,8.09625,10.057523682453155,0.8049943759143328,52,tie
+Q-learning (tick discount only),Q-learning,tiny,risk_weighted,1,100,4.229500000000002,10.853684549171737,0.38968333572240793,49,tie
+DQN,Q-learning,tiny,throughput,1,100,1.57,0.6757345423442342,2.32339757940065,58,better
+DQN,Q-learning v2,tiny,throughput,1,100,1.27,0.7043666113838185,1.8030383318495495,56,tie
+DQN,Q-learning (tick discount only),tiny,throughput,1,100,1.56,0.6761925492316251,2.307035180693233,61,better
+Q-learning v2,Q-learning,tiny,throughput,1,100,0.3,0.6526558020577125,0.45966035857514964,47,tie
+Q-learning v2,Q-learning (tick discount only),tiny,throughput,1,100,0.29,0.5446331357209664,0.5324685205135528,48,tie
+Q-learning (tick discount only),Q-learning,tiny,throughput,1,100,0.01,0.6166863223730685,0.016215699355093583,44,tie
+DQN,Q-learning,tiny,fairness,1,100,2.0341028125,1.2517871528143956,1.6249590099456785,54,tie
+DQN,Q-learning v2,tiny,fairness,1,100,0.7727821875000008,1.2365356588688772,0.6249574623726618,49,tie
+DQN,Q-learning (tick discount only),tiny,fairness,1,100,0.02317500000000046,1.2122368296486805,0.019117551482672596,47,tie
+Q-learning v2,Q-learning,tiny,fairness,1,100,1.2613206249999993,1.5417314976803815,0.8181195149075727,51,tie
+Q-learning v2,Q-learning (tick discount only),tiny,fairness,1,100,-0.7496071875000002,1.2207392200519478,-0.6140600508174884,47,tie
+Q-learning (tick discount only),Q-learning,tiny,fairness,1,100,2.0109278124999994,1.4434664943563484,1.3931239972401894,49,tie
+DQN,Q-learning,small_hospital_acuity,risk_weighted,1,100,2.3600000000000616,27.89390410136978,0.08460629933420362,43,tie
+DQN,Q-learning v2,small_hospital_acuity,risk_weighted,1,100,-7.137499999999937,19.817441365123322,-0.3601625390733442,51,tie
+DQN,Q-learning (tick discount only),small_hospital_acuity,risk_weighted,1,100,14.225250000000042,29.809556731116988,0.4772043451807145,47,tie
+Q-learning v2,Q-learning,small_hospital_acuity,risk_weighted,1,100,9.497499999999997,24.98366925072852,0.38014832427879064,48,tie
+Q-learning v2,Q-learning (tick discount only),small_hospital_acuity,risk_weighted,1,100,21.362749999999977,25.39029231443585,0.8413747165822907,47,tie
+Q-learning (tick discount only),Q-learning,small_hospital_acuity,risk_weighted,1,100,-11.865249999999978,30.521230999364036,-0.388753979164445,45,tie
+DQN,Q-learning,small_hospital_acuity,throughput,1,100,-0.94,1.5823406776677456,-0.5940566486513456,42,tie
+DQN,Q-learning v2,small_hospital_acuity,throughput,1,100,-0.92,1.563192795905776,-0.5885390480365638,49,tie
+DQN,Q-learning (tick discount only),small_hospital_acuity,throughput,1,100,1.11,1.7262615062263271,0.643008023985023,50,tie
+Q-learning v2,Q-learning,small_hospital_acuity,throughput,1,100,-0.02,1.4039612069808307,-0.014245407850697882,49,tie
+Q-learning v2,Q-learning (tick discount only),small_hospital_acuity,throughput,1,100,2.03,1.6537960618351388,1.2274790385867804,52,tie
+Q-learning (tick discount only),Q-learning,small_hospital_acuity,throughput,1,100,-2.05,1.5986973864159952,-1.282293958455607,47,tie
+DQN,Q-learning,small_hospital_acuity,fairness,1,100,9.2784778125,4.085135621498073,2.2712777915308138,59,better
+DQN,Q-learning v2,small_hospital_acuity,fairness,1,100,17.106518124999994,10.034891913104241,1.704703774901765,60,tie
+DQN,Q-learning (tick discount only),small_hospital_acuity,fairness,1,100,28.2616028125,15.123569604808003,1.8687124502349781,49,tie
+Q-learning v2,Q-learning,small_hospital_acuity,fairness,1,100,-7.828040312499994,10.58507934452388,-0.7395353457175339,46,tie
+Q-learning v2,Q-learning (tick discount only),small_hospital_acuity,fairness,1,100,11.155084687500004,17.783313526356373,0.6272781881153491,41,tie
+Q-learning (tick discount only),Q-learning,small_hospital_acuity,fairness,1,100,-18.983125,15.54235236851724,-1.221380428772959,54,tie
+DQN,Q-learning,overloaded_acuity,risk_weighted,1,100,528.54875,84.14161237125013,6.281657019691209,69,better
+DQN,Q-learning v2,overloaded_acuity,risk_weighted,1,100,421.48187500000006,133.20385141147943,3.164186849958281,60,better
+DQN,Q-learning (tick discount only),overloaded_acuity,risk_weighted,1,100,617.399375,93.35670083195144,6.613337548328339,78,better
+Q-learning v2,Q-learning,overloaded_acuity,risk_weighted,1,100,107.066875,136.96453193458913,0.7817124147960618,62,tie
+Q-learning v2,Q-learning (tick discount only),overloaded_acuity,risk_weighted,1,100,195.91749999999993,141.35747738189866,1.3859719600873968,61,tie
+Q-learning (tick discount only),Q-learning,overloaded_acuity,risk_weighted,1,100,-88.85062499999992,85.56511151495177,-1.038397816900806,50,tie
+DQN,Q-learning,overloaded_acuity,throughput,1,100,56.65,2.0675645654545427,27.399386189202662,100,better
+DQN,Q-learning v2,overloaded_acuity,throughput,1,100,18.79,1.5932493321333716,11.793508788006246,87,better
+DQN,Q-learning (tick discount only),overloaded_acuity,throughput,1,100,28.79,1.764137411904415,16.31959041610071,95,better
+Q-learning v2,Q-learning,overloaded_acuity,throughput,1,100,37.86,2.127360008569449,17.79670570448445,97,better
+Q-learning v2,Q-learning (tick discount only),overloaded_acuity,throughput,1,100,10.0,1.8512349140697157,5.401799590099676,64,better
+Q-learning (tick discount only),Q-learning,overloaded_acuity,throughput,1,100,27.86,2.093714499171366,13.306494276572195,91,better
+DQN,Q-learning,overloaded_acuity,fairness,1,100,245.62670531250004,45.302606170460095,5.421911145426834,84,better
+DQN,Q-learning v2,overloaded_acuity,fairness,1,100,169.37921062499996,49.58310036022557,3.41606735751587,65,better
+DQN,Q-learning (tick discount only),overloaded_acuity,fairness,1,100,1038.569360625,94.31617549537273,11.011572035975457,93,better
+Q-learning v2,Q-learning,overloaded_acuity,fairness,1,100,76.24749468750005,51.274166611771214,1.4870547826709213,63,tie
+Q-learning v2,Q-learning (tick discount only),overloaded_acuity,fairness,1,100,869.19015,95.14775686054602,9.135161759766282,84,better
+Q-learning (tick discount only),Q-learning,overloaded_acuity,fairness,1,100,-792.9426553125,94.35192602879094,-8.404096118509951,23,worse
+DQN,Q-learning,large_ed_acuity,risk_weighted,1,100,391.934875,92.04923635575281,4.257882960432677,71,better
+DQN,Q-learning v2,large_ed_acuity,risk_weighted,1,100,122.18162500000007,45.48740542279472,2.6860539497548968,55,better
+DQN,Q-learning (tick discount only),large_ed_acuity,risk_weighted,1,100,328.8576249999999,65.31182172691518,5.035192960549082,66,better
+Q-learning v2,Q-learning,large_ed_acuity,risk_weighted,1,100,269.7532499999999,94.36392978112985,2.858647903130705,65,better
+Q-learning v2,Q-learning (tick discount only),large_ed_acuity,risk_weighted,1,100,206.67599999999987,70.94301267764361,2.913267877967213,61,better
+Q-learning (tick discount only),Q-learning,large_ed_acuity,risk_weighted,1,100,63.07725000000003,99.64782026294371,0.6330018040892033,54,tie
+DQN,Q-learning,large_ed_acuity,throughput,1,100,35.85,3.9653900415744956,9.040724777168558,80,better
+DQN,Q-learning v2,large_ed_acuity,throughput,1,100,10.09,2.0017716900260876,5.040534867324707,70,better
+DQN,Q-learning (tick discount only),large_ed_acuity,throughput,1,100,13.87,2.606621521735704,5.321064022660339,72,better
+Q-learning v2,Q-learning,large_ed_acuity,throughput,1,100,25.76,3.991129558347505,6.45431315205556,67,better
+Q-learning v2,Q-learning (tick discount only),large_ed_acuity,throughput,1,100,3.78,2.9215873643060424,1.2938172057359831,52,tie
+Q-learning (tick discount only),Q-learning,large_ed_acuity,throughput,1,100,21.98,4.073912571025995,5.395304787914101,68,better
+DQN,Q-learning,large_ed_acuity,fairness,1,100,158.3979590625,39.876464398899586,3.972216731101945,70,better
+DQN,Q-learning v2,large_ed_acuity,fairness,1,100,0.6333431250000009,3.9319646913992115,0.1610754863555558,51,tie
+DQN,Q-learning (tick discount only),large_ed_acuity,fairness,1,100,272.63521875,70.15023399253936,3.886447745548438,72,better
+Q-learning v2,Q-learning,large_ed_acuity,fairness,1,100,157.76461593750003,39.53960249666864,3.9900405157283076,69,better
+Q-learning v2,Q-learning (tick discount only),large_ed_acuity,fairness,1,100,272.001875625,71.05801314020171,3.82788461996994,64,better
+Q-learning (tick discount only),Q-learning,large_ed_acuity,fairness,1,100,-114.2372596875,81.0235899290097,-1.4099259214210462,55,tie
+DQN,Q-learning,large_ed_surge_acuity,risk_weighted,1,100,853.5142500000001,129.5647019310836,6.587552298418365,77,better
+DQN,Q-learning v2,large_ed_surge_acuity,risk_weighted,1,100,14.84412499999993,134.4447134845675,0.11041062616198623,43,tie
+DQN,Q-learning (tick discount only),large_ed_surge_acuity,risk_weighted,1,100,1338.2596249999997,177.44431357642256,7.541856924164728,80,better
+Q-learning v2,Q-learning,large_ed_surge_acuity,risk_weighted,1,100,838.6701250000001,152.03156382117945,5.516421089941886,74,better
+Q-learning v2,Q-learning (tick discount only),large_ed_surge_acuity,risk_weighted,1,100,1323.4154999999998,190.88659350975604,6.932993436924429,83,better
+Q-learning (tick discount only),Q-learning,large_ed_surge_acuity,risk_weighted,1,100,-484.74537499999974,156.23177294290377,-3.1027323435493117,40,worse
+DQN,Q-learning,large_ed_surge_acuity,throughput,1,100,167.9,9.273841782893507,18.104686701654508,99,better
+DQN,Q-learning v2,large_ed_surge_acuity,throughput,1,100,63.83,6.773910960218602,9.422916890236202,87,better
+DQN,Q-learning (tick discount only),large_ed_surge_acuity,throughput,1,100,53.26,4.721530739628042,11.280240018980745,92,better
+Q-learning v2,Q-learning,large_ed_surge_acuity,throughput,1,100,104.07,5.878590757394947,17.703222471999027,99,better
+Q-learning v2,Q-learning (tick discount only),large_ed_surge_acuity,throughput,1,100,-10.57,4.172910594331351,-2.533004185222351,45,worse
+Q-learning (tick discount only),Q-learning,large_ed_surge_acuity,throughput,1,100,114.64,6.326256333086669,18.12130175636837,98,better
+DQN,Q-learning,large_ed_surge_acuity,fairness,1,100,1555.5198128125,187.00384649348064,8.318116669684272,85,better
+DQN,Q-learning v2,large_ed_surge_acuity,fairness,1,100,785.6358121874999,181.88364647084532,4.319441727892958,56,better
+DQN,Q-learning (tick discount only),large_ed_surge_acuity,fairness,1,100,1881.9434740625,208.12187942333267,9.04250662773668,85,better
+Q-learning v2,Q-learning,large_ed_surge_acuity,fairness,1,100,769.884000625,142.2823370464527,5.410959762163917,75,better
+Q-learning v2,Q-learning (tick discount only),large_ed_surge_acuity,fairness,1,100,1096.3076618750001,191.03243877506966,5.738856023116801,81,better
+Q-learning (tick discount only),Q-learning,large_ed_surge_acuity,fairness,1,100,-326.42366124999995,139.71943186197478,-2.3362796205216854,40,worse

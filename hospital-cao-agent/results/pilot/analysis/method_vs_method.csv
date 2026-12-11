@@ -1,0 +1,4 @@
+first,second,config,objective,seed,n,diff,se,z,wins,verdict
+DQN,Q-learning,tiny,risk_weighted,1,100,19.863125000000007,10.696558055825019,1.8569641651393791,62,tie
+DQN,Q-learning,overloaded_acuity,risk_weighted,1,100,221.01899999999995,91.58763429640831,2.413196952819071,63,better
+DQN,Q-learning,large_ed_surge_acuity,risk_weighted,1,100,1433.0245000000002,155.5861912095826,9.21048641180272,86,better

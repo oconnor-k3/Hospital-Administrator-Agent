@@ -1,0 +1,42 @@
+Training DQN on config: configs/large_ed_surge_acuity.yaml
+Objective: risk_weighted
+Episodes: 2000
+Training 200/2000 | epsilon=0.607 | recent return=-950.624 | mean loss=2.4538
+Validation at episode 250: mean return=-1228.515 (best=-1228.515)
+Training 400/2000 | epsilon=0.368 | recent return=-1892.952 | mean loss=2.4827
+Validation at episode 500: mean return=-2703.031 (best=-1228.515)
+Training 600/2000 | epsilon=0.224 | recent return=-1793.209 | mean loss=3.0587
+Validation at episode 750: mean return=-1256.562 (best=-1228.515)
+Training 800/2000 | epsilon=0.136 | recent return=-1607.669 | mean loss=2.5112
+Training 1000/2000 | epsilon=0.082 | recent return=-1708.809 | mean loss=2.6837
+Validation at episode 1000: mean return=-1321.320 (best=-1228.515)
+Training 1200/2000 | epsilon=0.050 | recent return=-1817.222 | mean loss=2.4522
+Validation at episode 1250: mean return=-1585.968 (best=-1228.515)
+Training 1400/2000 | epsilon=0.050 | recent return=-1823.336 | mean loss=2.5202
+Validation at episode 1500: mean return=-868.232 (best=-868.232)
+Training 1600/2000 | epsilon=0.050 | recent return=-1999.026 | mean loss=2.6028
+Validation at episode 1750: mean return=-2118.924 (best=-868.232)
+Training 1800/2000 | epsilon=0.050 | recent return=-1818.856 | mean loss=2.4678
+Training 2000/2000 | epsilon=0.050 | recent return=-1853.366 | mean loss=2.1376
+Validation at episode 2000: mean return=-1933.519 (best=-868.232)
+Saved best DQN model to: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/pilot/dqn_large_ed_surge_acuity.pt
+Evaluating baseline: random
+Evaluating baseline: fifo
+Evaluating baseline: acuity_first
+Evaluating baseline: acuity_strict
+Evaluating baseline: shortest_first
+Skipping Tiny Q-learning checkpoint: this is not the Tiny config.
+
+HELD-OUT EVALUATION: mean results across policies
+Policy                         Return    Treated    Deaths    Mean wait
+----------------------------------------------------------------------------
+dqn                            -1154.749    421.290    32.430       4.050
+random                         -1617.893    438.450    42.490       2.854
+fifo                           -1566.682    444.930    42.100       3.353
+acuity_first                   -2807.874    357.590    57.110       4.424
+acuity_strict                  -4777.116    309.540    88.350       5.505
+shortest_first                 -1083.242    525.650    39.640       0.645
+
+Training log: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/pilot/dqn_large_ed_surge_acuity_training.csv
+Validation log: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/pilot/dqn_large_ed_surge_acuity_training.csv.validation.csv
+Comparison log: /Users/kevinpoconnor/Desktop/hospital-cao-agent-2 3/results/pilot/dqn_large_ed_surge_acuity_comparison.csv

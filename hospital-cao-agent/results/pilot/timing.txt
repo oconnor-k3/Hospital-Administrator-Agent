@@ -1,0 +1,9 @@
+Pilot:        6 runs, 4 at a time. Started Wed Dec  9 23:36:59 EST 2026
+6 runs, 4 at a time. Started Wed Dec  9 23:39:18 EST 2026
+done in 2 min: q_tiny.json
+done in 11 min: q_overloaded_acuity.json
+done in 12 min: dqn_tiny.pt
+done in 25 min: q_large_ed_surge_acuity.json
+done in 50 min: dqn_overloaded_acuity.pt
+done in 69 min: dqn_large_ed_surge_acuity.pt
+Finished Thu Dec 10 00:51:19 EST 2026
