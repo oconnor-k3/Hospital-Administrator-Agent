@@ -84,17 +84,3 @@ Staff supply = doctors x 3 slots, nurses x 4 slots. `critical_reserve=(d, n)` ca
 | tiny | -22 | -15 | 15 | **40** | -14 |
 
 Under surge, strict triage collapses: low-acuity patients wait for hours and escalate. No fixed rule is best across loads, which is the case for a learned policy.
-
-## Sensitivity (`scripts/sensitivity.py`, large_ed)
-The best baseline changes with the assumptions (acuity_strict, acuity_first, or shortest_first depending on the scenario). Random is almost always worst, and the acuity-based rules are usually top two. **Conclusion: "which fixed heuristic is best" is not robust to our assumed parameters.** A robust claim has to come from an agent trained across randomised parameters (domain randomisation) and evaluated on held-out parameter draws.
-
-## Known limitations
-1. **No preemption.** ESI-1 patients wait about 25 min because staff cannot be pulled off other patients.
-2. **No fast-track area.** ESI-5 length of stay is about 270 min vs a published ~80.
-3. **No typed staff or specialties.** All physicians can treat everyone. The TA's example (a broken foot should not go to a cardiologist) is **not yet addressed**.
-4. **Deaths still about 10x the published share** under standard triage (see parameter_sources.md).
-5. Escalation hazards and treatment-success probabilities are assumptions, and they drive outcomes.
-6. The SIR layer is a well-mixed model driving arrivals, not a contact network and not patient-level disease progression.
-7. Only the first K patients in the chosen order are actionable.
-8. Beds almost never bind at default sizes (no boarding or admission stage).
-9. Rewards are hand-scaled and not comparable across objectives.
