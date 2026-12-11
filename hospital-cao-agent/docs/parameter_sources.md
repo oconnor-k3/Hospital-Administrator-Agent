@@ -4,7 +4,7 @@ Generative AI disclosure: Claude (Anthropic) was used to help draft the code in 
 ---------------------------------------------------------------------------
 -->
 
-# Parameter Sources and Grounding (v0.2)
+# Parameter Sources and Grounding
 
 Every number in the simulator is labelled by how well it is grounded:
 **Literature** = taken from a published estimate; **Calibrated** = chosen so the simulator matches a published aggregate; **Assumption** = our own choice (varied in `scripts/sensitivity.py`).
@@ -30,5 +30,4 @@ Verify every citation yourselves before the final summary. These were located by
 | Reward weights | see `rewards.py` | Design choice | Not comparable across objectives. |
 
 ## AI disclosure
-Claude (Anthropic) was used to draft this README, including a summary of the key project
-elements and to organize the data generated when the agents were evaluated against the baselines.  It was then edited substantially by the team.
+Claude (Anthropic) was used to draft this parameter sources data table.
