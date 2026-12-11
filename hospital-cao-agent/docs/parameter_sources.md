@@ -1,12 +1,20 @@
-# Parameter Sources and Grounding
+<!--
+---------------------------------------------------------------------------
+Generative AI disclosure: Claude (Anthropic) was used to help draft the code in this project, as well as debugging syntax issues if the code broke.
+---------------------------------------------------------------------------
+-->
+
+# Parameter Sources and Grounding (v0.2)
 
 Every number in the simulator is labelled by how well it is grounded:
 **Literature** = taken from a published estimate; **Calibrated** = chosen so the simulator matches a published aggregate; **Assumption** = our own choice (varied in `scripts/sensitivity.py`).
 
+Verify every citation yourselves before the final summary. These were located by web search, and details (exact titles, page numbers, definitions) may be off.
+
 | Parameter | Value | Grounding | Source / reasoning |
 |---|---|---|---|
 | ESI mix of baseline arrivals | 1.8 / 7.8 / 36.3 / 41.9 / 12.2 % | Literature (proxy) | NHAMCS triage "immediacy" categories (immediate, emergent, urgent, semi-urgent, non-urgent) in an NHAMCS-based table, PMC6951392. These are triage categories, not strictly ESI. A different NHAMCS-derived ESI (Theiling et al. 2020, *West J Emerg Med* 21(5):1147-1155) reports level 3 as the largest group at 42.5%. |
-| Treatment time by ESI (mean min) | 180 / 150 / 120 / 90 / 60 | Assumption | |
+| Treatment time by ESI (mean min) | 180 / 150 / 120 / 90 / 60 | Calibrated (interpolated) | Theiling et al. 2020: median length of stay about 200 min for ESI-1 down to about 80 min for ESI-5, with median waits of roughly 14-25 min. We interpolated linearly between the endpoints and subtracted a wait allowance. Spread (lognormal sigma 0.5) is an assumption. |
 | ESI-1 length of stay (output check) | 196 min simulated | Validated | Matches the published ~200 min. |
 | Mean wait (output check) | about 46 min target; simulated about 47-57 min under triage (large_ed, baseline load) | Validated | NHAMCS-based table (PMC6951392) reports a mean waiting time of 46.1 min across visits. |
 | Physician / nurse concurrency | 3 / 4 patients per person | Assumption | Commonly cited ED ratios, not verified here. |
@@ -21,3 +29,4 @@ Every number in the simulator is labelled by how well it is grounded:
 | SIR: ESI mix of outbreak patients | 1 / 5 / 34 / 45 / 15 % | Assumption | Slightly milder than overall mix. |
 | Reward weights | see `rewards.py` | Design choice | Not comparable across objectives. |
 
+\
