@@ -6,8 +6,6 @@ Generative AI disclosure: Claude (Anthropic) was used to help draft the code in 
 
 # MDP Specification (v0.2, emergency-department testbed)
 
-Implemented in `src/hospital_cao/env/`. This is an ED resource-allocation **testbed**, not a clinical tool. Parameter provenance is in `docs/parameter_sources.md`.
-
 ---------------------------------------------------------------------------
 Generative AI disclosure: Claude (Anthropic) was used to help draft the code in this file, as well as debugging syntax issues if the code broke.#
 ---------------------------------------------------------------------------
@@ -84,3 +82,6 @@ Staff supply = doctors x 3 slots, nurses x 4 slots. `critical_reserve=(d, n)` ca
 | tiny | -22 | -15 | 15 | **40** | -14 |
 
 Under surge, strict triage collapses: low-acuity patients wait for hours and escalate. No fixed rule is best across loads, which is the case for a learned policy.
+
+## AI disclosure
+Claude (Anthropic) was asked to help draft this Specification document, which summarizes our code in English.
