@@ -3,8 +3,6 @@
 Every number in the simulator is labelled by how well it is grounded:
 **Literature** = taken from a published estimate; **Calibrated** = chosen so the simulator matches a published aggregate; **Assumption** = our own choice (varied in `scripts/sensitivity.py`).
 
-Verify every citation yourselves before the final summary. These were located by web search, and details (exact titles, page numbers, definitions) may be off.
-
 | Parameter | Value | Grounding | Source / reasoning |
 |---|---|---|---|
 | ESI mix of baseline arrivals | 1.8 / 7.8 / 36.3 / 41.9 / 12.2 % | Literature (proxy) | NHAMCS triage "immediacy" categories (immediate, emergent, urgent, semi-urgent, non-urgent) in an NHAMCS-based table, PMC6951392. These are triage categories, not strictly ESI. A different NHAMCS-derived ESI (Theiling et al. 2020, *West J Emerg Med* 21(5):1147-1155) reports level 3 as the largest group at 42.5%. |
