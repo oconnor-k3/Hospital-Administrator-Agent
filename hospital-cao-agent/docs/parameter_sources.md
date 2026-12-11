@@ -6,7 +6,7 @@ Every number in the simulator is labelled by how well it is grounded:
 | Parameter | Value | Grounding | Source / reasoning |
 |---|---|---|---|
 | ESI mix of baseline arrivals | 1.8 / 7.8 / 36.3 / 41.9 / 12.2 % | Literature (proxy) | NHAMCS triage "immediacy" categories (immediate, emergent, urgent, semi-urgent, non-urgent) in an NHAMCS-based table, PMC6951392. These are triage categories, not strictly ESI. A different NHAMCS-derived ESI (Theiling et al. 2020, *West J Emerg Med* 21(5):1147-1155) reports level 3 as the largest group at 42.5%. |
-| Treatment time by ESI (mean min) | 180 / 150 / 120 / 90 / 60 | Calibrated (interpolated) | Theiling et al. 2020: median length of stay about 200 min for ESI-1 down to about 80 min for ESI-5, with median waits of roughly 14-25 min. We interpolated linearly between the endpoints and subtracted a wait allowance. Spread (lognormal sigma 0.5) is an assumption. |
+| Treatment time by ESI (mean min) | 180 / 150 / 120 / 90 / 60 | Assumption | |
 | ESI-1 length of stay (output check) | 196 min simulated | Validated | Matches the published ~200 min. |
 | Mean wait (output check) | about 46 min target; simulated about 47-57 min under triage (large_ed, baseline load) | Validated | NHAMCS-based table (PMC6951392) reports a mean waiting time of 46.1 min across visits. |
 | Physician / nurse concurrency | 3 / 4 patients per person | Assumption | Commonly cited ED ratios, not verified here. |
