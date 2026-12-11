@@ -1,173 +1,172 @@
-# Hospital CAO Agent (ED environment + baselines, v0.2)
-
-Simulated hospital resource-allocation MDP for a reinforcement-learning agent. See `docs/mdp_spec.md` for state, action, transition, and reward definitions, baseline results, and known limitations.
-
+<!--
 ---------------------------------------------------------------------------
-Generative AI disclosure: Claude (Anthropic) was used to help draft the code in this file, as well as debugging syntax issues if the code broke.
+Generative AI disclosure: Claude (Anthropic) was used to help draft the code in this project, as well as debugging syntax issues if the code broke.
 ---------------------------------------------------------------------------
+-->
+
+# Hospital CAO Agent
+
+A simulated emergency department (ED) as a Markov decision process (MDP), with five heuristic
+triage baselines and two reinforcement-learning agents (tabular Q-learning and a Double DQN).
+The agent acts as a "chief administrative officer": at each moment it decides which waiting
+patient to start treating, or to let the 15-minute clock advance.
+
+See `docs/mdp_spec.md` for the full state, action, transition and reward definitions and
+`docs/parameter_sources.md` for where the simulator's numbers come from. Results are simulation
+results, not clinical recommendations.
 
 ## Setup
-```
-python -m venv .venv && source .venv/bin/activate
-pip install numpy pyyaml matplotlib      # environment, configs, plots
-pip install torch                        # required for DQN
+```bash
+python -m venv .venv && source .venv/bin/activate      # or an existing conda environment
+pip install numpy pyyaml matplotlib torch pytest
+python -m pytest -q                                     # environment, Q-learning and DQN tests
 ```
 
-## Run
-```
-python -m pytest -q                                                        # environment + agent tests
-python scripts/run_baselines.py --config configs/large_ed.yaml --tag large_ed
-python scripts/run_baselines.py --config configs/large_ed.yaml configs/surge.yaml --tag surge
-python scripts/demo_episode.py --config configs/large_ed.yaml --policy acuity_strict
-python scripts/validate_env.py                                         # does the simulator match published stylised facts?
-python scripts/sensitivity.py --config configs/large_ed.yaml           # do conclusions survive changed assumptions?
-```
-Outputs go to `results/figures/` and `results/logs/`.
+## The MDP in brief
+- **Time step:** 15 minutes. Episodes last 72 hours (288 ticks), or 24 hours on `tiny`.
+- **Actions:** start the patient in visible queue slot `k` (does not advance time), or end the
+  turn (advances one tick). `info["action_mask"]` marks the feasible actions.
+- **Dynamics:** stochastic arrivals (with a time-of-day pattern), five ESI acuity levels,
+  lognormal treatment times, treatments that can fail, and waiting patients who get sicker
+  (an ESI-1 patient who deteriorates dies). The large-ED configs add a seasonal-flu (SIR) layer.
+- **Rewards** (`src/hospital_cao/env/rewards.py`):
+  - `risk_weighted` (main): value successful treatments by acuity, −50 per death, −2 per
+    failed treatment, and a waiting cost that scales with acuity
+  - `throughput`: +1 per successful treatment
+  - `fairness`: waiting penalty that grows with the square of each patient's wait
+  - `mortality_focused` is defined (−100 per death) but has not been used in any experiment
 
-## Configs
-`configs/*.yaml` define the hospital and load (`small_hospital`, `large_ed`, `surge`, `overloaded`, `tiny`); `configs/objectives/*.yaml` pick the reward. Merge any combination:
+## Configurations
+`configs/*.yaml` define the hospital; `configs/objectives/*.yaml` select the reward. The
+learning experiments use the five **acuity-ordered** configs below. Queue slot 0 always
+holds the sickest waiting patient, so a slot's meaning is stable for the agents.
+
+| Config | Staff (doctors / nurses / beds) | Arrivals per hour | Flu layer | Visible slots |
+|---|---|---|---|---|
+| `tiny` | 2 / 2 / 3 | 1.8 | no | 3 |
+| `small_hospital_acuity` | 3 / 4 / 12 | 3.0 | no | 10 |
+| `overloaded_acuity` | 3 / 4 / 12 | 4.5 (demand exceeds capacity) | no | 10 |
+| `large_ed_acuity` | 5 / 8 / 30 | 5.5 | yes | 15 |
+| `large_ed_surge_acuity` | 5 / 8 / 30 | 5.5 | yes, larger outbreak | 15 |
+
+The `*_acuity` files were called `*_dqn` until 10 Dec 2026. The suffix meant "acuity-ordered"
+and both agents use them, so they were renamed along with every result file. The original
+arrival-ordered configs (`small_hospital`, `large_ed`, and the `surge` and `overloaded` overlays)
+are used by the baseline and sensitivity scripts. `qlearning_overloaded.yaml` belongs to an
+earlier Q-learning experiment.
+
 ```python
 from hospital_cao.env import HospitalEnv, load_config
-cfg = load_config("configs/large_ed.yaml", "configs/objectives/fairness.yaml", arrival_rate=6.0)
+cfg = load_config("configs/large_ed_acuity.yaml", "configs/objectives/fairness.yaml")
 env = HospitalEnv(cfg)
 obs, info = env.reset(seed=0)
-obs, reward, terminated, truncated, info = env.step(action)   # info["action_mask"] marks valid actions
+obs, reward, terminated, truncated, info = env.step(action)
 ```
 
-## Layout
+## Policies
+- **Baselines** (`src/hospital_cao/baselines/`): `random`, `fifo`, `acuity_first`,
+  `acuity_strict` (sickest first, holding resources for them), `shortest_first`
+  (shortest expected treatment first; a throughput benchmark, not clinically acceptable).
+- **Tabular Q-learning** (`src/hospital_cao/agents/q_learning.py`), in two versions:
+  - **v1 (original):** state = exact free doctor slots, nurse slots and beds, plus waiting
+    counts for each ESI level capped at 2; discount 0.95 on every decision.
+  - **v2:** state = free resources bucketed 0/1/2/3+, waiting counts for ESI 1, 2, 3 and
+    4–5 bucketed 0/1/2/3–5/6–10/11+, and the longest wait among ESI 1–2 patients (none,
+    <15, 15–30, 30–60, 60+ min). Discount 0.99, applied only when the clock advances (as DQN).
+    Select with `--state v2 --per-tick-discount --gamma 0.99`.
+- **DQN** (`src/hospital_cao/agents/dqn.py`): Double DQN with prioritized replay, target
+  network, Huber loss, gradient clipping and action masking. Two 128-unit hidden layers.
+  It uses the simulator's numeric observation: free resources, episode progress, time of day,
+  queue length and the outbreak signal; each visible slot's acuity and wait; and per ESI level
+  the waiting count, longest wait, in-treatment count and remaining treatment workload.
+  The discount is 0.99 per tick, with none between decisions inside the same tick.
+
+## Experimental protocol
+Every learned model and every baseline is scored on the **same test scenarios**, so all
+comparisons are paired (per-scenario differences, mean ± standard error; "better" or
+"worse" means more than 2 SE from zero).
+
+| | Seeds | Use |
+|---|---|---|
+| Training | DQN 200000+ (second seed 210000+); Q-learning 300000+ | one new scenario per episode |
+| Validation | 1123–1222 | 100 scenarios at each of 20 checkpoints; the best checkpoint is kept |
+| Test | 50000–50099 | the reported results (extended to 50000–50499 by `evaluate_500.py`) |
+
+Training length: DQN 3,000 episodes; Q-learning 40,000 (50,000 on `tiny`). Exploration
+decays to 5% at 60% of training. Lengths were chosen with a pilot (`results/pilot/`).
+
+## Running the experiments
+All scripts run from the repository root. `caffeinate -is` keeps a Mac awake;
+`JOBS` sets how many runs go in parallel; `DRY_RUN=1` lists commands without running them.
+
+```bash
+bash scripts/pilot_tuning.sh                   # pilot used to choose training lengths
+JOBS=6 bash scripts/run_all_experiments.sh     # full grid: 5 configs x 3 rewards x {Q-learning, DQN}
+bash scripts/run_second_seed.sh                # second DQN training seed, risk-weighted headline configs
+bash scripts/run_q_learning_v2.sh all          # Q-learning v2 (q2_) + ablation (qd_: v1 state, new discount)
+python scripts/evaluate_500.py                 # re-score every saved model on 500 test scenarios (no training)
+python scripts/analyze_runs.py                 # (re)build the report for results/runs
 ```
-configs/                      hospital, load, and objective YAML files
-src/hospital_cao/env/         environment, config loading, patients, reward functions
-src/hospital_cao/baselines/   random, FIFO, acuity-first, acuity-strict, shortest-first
+Single runs: `scripts/train_dqn.py` and `scripts/train_q_learning.py` (see `--help`).
+Demos: `scripts/demo_episode.py` (baselines, text trace and plot) and
+`scripts/evaluate_dqn_baselines.py` (a saved DQN model vs the baselines).
+
+## Results
+- `results/test500/analysis/report.md`: **cite these numbers.** Every model vs every baseline
+  and every other method on 500 test scenarios, results across training seeds, and flags.
+- `results/runs/analysis/report.md`: the training side, with checkpoint selection, validation
+  curves (`validation_curves.png`) and instability flags, plus the original 100-scenario results.
+- File names: `<method>_<config>_<reward>_s<training seed>`, where method is `dqn`,
+  `q` (Q-learning v1), `q2` (v2) or `qd` (ablation). Model files are not in git.
+
+Headline findings (500 test scenarios, `results/test500/`; the first 100 reproduce the original
+test results exactly). "Tie" means within 2 standard errors of the best heuristic.
+- **No learned policy significantly beat the best heuristic in any setting.** Which heuristic is
+  best changes with the setting (Acuity Strict, Acuity First, FIFO or Shortest First); DQN
+  (first training seed) tied it in 9 of 15 settings and was worse in 6.
+- **Overloaded, risk-weighted:** DQN tied Shortest First in both training seeds (+28 ± 34 and
+  +12 ± 29) with **16–18% fewer deaths** (22.4 and 22.8 vs 27.2). This is the most robust result.
+- **Large ED + surge, risk-weighted:** the two training seeds disagree: one ties Shortest First
+  with 20% fewer deaths, the other is worse (−356 ± 73) with 8% fewer. Results here depend on
+  the training run.
+- **Large ED, risk-weighted:** DQN tied Acuity First in both seeds but did not reduce deaths.
+- **Light load** (tiny, small hospital, risk-weighted): DQN tied the sickest-first heuristics in
+  all three runs.
+- DQN fell short on all three surge rewards and on throughput in the two small configs.
+- **Q-learning v1** was worse than the best heuristic in all 15 settings; its capped state hid most
+  of the queue in crowded settings. **v2** improved on v1 in 8 settings and was never worse, but
+  was still below the best heuristic in all 15. The ablation (new discount, old state) was worse
+  than v1 in 6 settings and better in 3, so v2's gain came from the state, not the discount.
+  DQN beat v2 in 10 of 15 settings.
+- With 100 test scenarios, several of these looked like ties or losses that 500 scenarios
+  resolved the other way, so the 500-scenario report is the one to cite.
+
+## Limitations
+- Q-learning states are abstractions: they omit individual waiting times (v1), in-treatment
+  timers, time of day and the outbreak state, so the problem is not fully Markov to the learner.
+- Actions are queue slots, whose patient can change as the queue changes.
+- DQN training is unstable (validation sometimes collapses and recovers). Keeping the best
+  validation checkpoint protects the reported model but adds a small selection optimism,
+  which is why results are reported on separate test seeds.
+- Most settings use one training seed; only the four risk-weighted DQN settings have two,
+  and on the surge setting those two disagree.
+
+## Repository layout
+```
+configs/                      hospital, load and reward YAML files
+src/hospital_cao/env/         simulator, config loading, patients, rewards
+src/hospital_cao/agents/      Q-learning (v1, v2) and DQN
+src/hospital_cao/baselines/   the five heuristic policies
 src/hospital_cao/evaluation/  seeded evaluation, episode recording, plots
-src/hospital_cao/utils/       seeding, result saving
-scripts/                      entry points
-tests/                        environment invariants and config tests
-docs/                         MDP specification, parameter sources and calibration history
-results/                      generated figures and logs
+scripts/                      training, experiment runners, evaluation, analysis
+tests/                        environment, Q-learning and DQN tests
+docs/                         MDP specification, parameter sources
+results/runs/                 full experiment grid (logs, analysis; models not in git)
+results/pilot/                pilot used to choose training lengths
+results/logs/, figures/       earlier baseline and exploratory runs
 ```
 
-## Next
-Tabular Q-learning on `configs/tiny.yaml` (use `env.tabular_state()`), then DQN with action masking in `src/hospital_cao/agents/`. Train across randomised parameters (domain randomisation) and evaluate on held-out parameter draws; see the sensitivity findings in `docs/mdp_spec.md`.
-
-
-## Tabular Q-learning (first RL agent)
-
-The repository now includes a tabular Q-learning agent for the tiny ED configuration.
-It is an initial learning baseline, not a clinically validated or guaranteed-optimal
-policy.
-
-### Train and compare
-
-From the repository root, activate the project virtual environment and run:
-
-```bash
-python scripts/train_q_learning.py --episodes 3000 --eval-episodes 100
-```
-
-By default this trains for the `risk_weighted` objective. It then evaluates the greedy
-learned policy and all five existing baselines on the same held-out episode seeds.
-Outputs:
-
-- `results/models/q_learning_tiny.json` — learned Q-table and hyperparameters
-- `results/logs/q_learning_training.csv` — per-training-episode metrics
-- `results/logs/q_learning_comparison.csv` — mean held-out metrics for Q-learning
-  and all five baselines
-
-To train a separate table for another reward objective:
-
-```bash
-python scripts/train_q_learning.py --objective fairness --episodes 3000
-python scripts/train_q_learning.py --objective throughput --episodes 3000
-```
-
-The Q-table is objective-specific because the reward function changes what the agent
-is learning to optimize. Do not compare tables trained under different objectives as
-if they optimize the same goal.
-
-### Q-learning design
-
-- **State:** `env.tabular_state(max_count=2)`: free doctor slots, nurse slots, beds,
-  and capped waiting-patient counts for ESI-1 through ESI-5.
-- **Actions:** patient slots `0` through `K-1`, plus action `K` to advance the
-  simulation by one 15-minute tick.
-- **Action masking:** `env.action_mask()` restricts both exploration and greedy
-  selection to feasible actions.
-- **Update:** one-step Q-learning / Bellman update
-  `Q(s,a) <- Q(s,a) + alpha * (r + gamma * max_a' Q(s',a') - Q(s,a))`.
-  The next-state maximum is taken only over actions allowed by the next action mask.
-  Terminal transitions do not bootstrap from a future state.
-- **Exploration:** epsilon-greedy; epsilon decays after each training episode.
-- **Evaluation:** greedy action selection, with no exploration, on held-out seeds.
-
-### Important limitations to discuss
-
-`tabular_state()` is deliberately compact. It does not encode every individual
-patient's waiting time, all in-treatment patients' remaining treatment durations,
-time-of-day, or the SIR state. The same aggregate state can therefore hide details
-that affect future transitions. This is an approximate state representation and
-does not make the full simulator perfectly Markov from the learner's perspective.
-Also, the learned action is a queue slot, whose patient identity can change as the
-queue changes. Treat this first implementation as a tabular prototype; report its
-limitations and compare it empirically with the heuristic baselines.
-
-
-## Q-learning tuning results
-
-See [`results/logs/q_learning_tuning_report.md`](results/logs/q_learning_tuning_report.md) for parameter sweeps, validation/checkpoint methodology, held-out comparisons, and the limitations of the current tabular policy. The experiments did not demonstrate a reliable win over the strongest baseline; do not claim otherwise.
-
-
-## Deep Q-Network (DQN)
-
-The project includes a DQN implementation in `src/hospital_cao/agents/dqn.py`. It
-uses the simulator's existing numerical observation (`env.reset()` / `env.step()`),
-not the compact tabular state. The network has two 128-unit ReLU hidden layers and
-outputs one Q-value per action. The agent uses epsilon-greedy exploration, a replay
-buffer, a separate target network, Huber loss, gradient clipping, and action masking
-for both behavior and Bellman targets. The simulator's `info["action_mask"]` is used
-to prevent selecting unavailable patient slots.
-
-Train DQN and evaluate it against the five heuristic baselines on shared held-out
-seeds (and against the existing tiny risk-weighted Q-learning checkpoint when present):
-
-```bash
-python scripts/train_dqn.py --config configs/tiny.yaml --episodes 1500 --eval-episodes 100
-```
-
-Optional arguments include `--objective risk_weighted|throughput|fairness`, `--seed`,
-`--device cpu`, and `--model`. Outputs are saved to `results/models/dqn_tiny.pt`,
-`results/logs/dqn_training.csv`, and `results/logs/dqn_comparison.csv`. The evaluation
-uses seeds not used during DQN training. Increase training episodes and evaluation
-seeds for meaningful experiments; a short smoke test only verifies that the pipeline
-runs and is not evidence that DQN is better.
-
-DQN is not guaranteed to outperform tabular Q-learning or the heuristic policies.
-The neural network, replay capacity, exploration schedule, and training budget need
-tuning. The observation is the simulator's engineered fixed-length vector, and the
-queue-slot action still depends on the current visible queue order. Treat results as
-experimental simulation results, not clinical recommendations.
-
-## DQN state and time-discount corrections
-
-The DQN observation now supplements the visible patient slots with global ESI-level
-waiting-queue counts, maximum wait by ESI, in-treatment counts by ESI, and remaining
-treatment workload by ESI. This gives the policy information about patients outside
-the visible action window and about occupied resources that will become available later.
-
-The simulator permits multiple patient-start decisions without advancing simulation
-time. DQN replay transitions therefore carry a per-transition discount: `1.0` for a
-same-time decision and `gamma` when the hospital clock advances. This avoids applying
-time discount repeatedly to decisions that occur within the same 15-minute tick.
-Training logs also include per-episode mean SmoothL1 loss (`mean_loss`) to make
-optimization behavior inspectable.
-
-These are modeling/training corrections, not evidence that DQN now outperforms the
-heuristic baselines. Retrain from scratch after this observation-dimension change;
-older DQN checkpoints have incompatible input dimensions. Evaluate on held-out shared
-seeds and compare reward and operational metrics before drawing conclusions.
-
-\n### Double DQN and prioritized replay update
-\nThe DQN agent now uses Double DQN targets: the online network chooses the best valid next action, while the target network estimates that action's value. This reduces the overestimation that can occur when one network both selects and evaluates the maximum. The replay buffer samples transitions proportional to their TD-error priorities and applies importance-sampling weights to reduce sampling bias. Priorities are refreshed after each gradient update.
-\n
-For a more reliable checkpoint selection, the training script defaults to 200 fixed validation episodes (seeds 1123–1322), separate from the final held-out test seeds (default 1623 onward). Validation is still a model-selection set, not a final test set; do not report it as independent evidence. Compare multiple training seeds and preserve the final held-out set for one final evaluation.
-\n
+## History
+The first Q-learning tuning experiments
+(`results/logs/q_learning_tuning_report.md`) and the first DQN pilot runs on each config
+(`results/logs/dqn_*`) are kept for reference.  
