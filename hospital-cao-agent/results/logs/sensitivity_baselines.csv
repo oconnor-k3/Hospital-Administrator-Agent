@@ -1,0 +1,10 @@
+scenario,random,fifo,acuity_first,acuity_strict,shortest_first,best
+baseline,229.9,510.3,438.1,543.1,410.3,acuity_strict
+escalation time x0.5,11.1,12.6,305.2,72.1,176.5,acuity_first
+treatment time x0.5,833.7,963.7,1012.7,1012.7,956.5,acuity_first
+failure rate x0.5,288.5,629.4,684.2,608.3,500.7,acuity_first
+escalation time x2.0,347.2,581.6,766.1,463.5,618.8,acuity_first
+treatment time x2.0,-5305.0,-5723.1,-5855.1,-6065.4,-4202.8,shortest_first
+failure rate x2.0,-164.1,42.5,384.1,428.8,108.5,acuity_strict
+arrival rate x0.85,435.5,685.4,701.8,761.7,616.1,acuity_strict
+arrival rate x1.15,-406.6,-125.2,-25.5,3.1,-129.7,acuity_strict
