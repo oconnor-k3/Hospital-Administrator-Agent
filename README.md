@@ -245,7 +245,7 @@ Hospital-Administrator-Agent/
     ├── tests/                            environment, Q-learning and DQN tests (pytest)
     ├── docs/                             MDP specification, parameter sources
     └── results/
-        ├── test500/                      final 500-scenario results (cite these)
+        ├── test500/                      final 500-scenario results
         ├── summary_figures/              figures used in the project summary
         └── logs/, figures/               earlier baseline and exploratory runs
 ```
