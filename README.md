@@ -172,10 +172,6 @@ obs, reward, terminated, truncated, info = env.step(action)
 
 ### 3.2 Full reproduction (several hours)
 
-These commands produce every number in the report. Trained models are not stored in git, so
-they have to be trained again first. The times below are from our runs on a laptop CPU with 6
-runs in parallel (`JOBS=6`).
-
 | Step | Command | Output | Time |
 |---|---|---|---|
 | 0. Pilot (optional; chose the training lengths) | `bash scripts/pilot_tuning.sh` | `results/pilot/` | |
